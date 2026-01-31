@@ -8,6 +8,7 @@ REQUIRED = [
     ('sounddevice', 'sounddevice'),
     ('numpy', 'numpy'),
     ('dotenv', 'python-dotenv'),
+    ('uiautomation', 'uiautomation'),
     # Tkinter es nativo de Python
 ]
 

@@ -91,6 +91,15 @@ async def sender(ws):
     except Exception as e:
         print(f"Error en sender: {e}", file=sys.stderr)
 
+import session_manager
+
+# ... (Previous imports)
+
+# Inicializar Manager Global
+session = session_manager.SessionManager()
+
+# ... (Configuration loading)
+
 async def receiver(ws):
     """Recibe transcripciones."""
     try:
@@ -105,9 +114,15 @@ async def receiver(ws):
             if channel:
                 alternatives = channel.get("alternatives", [])
                 if alternatives:
-                    transcript = alternatives[0].get("transcript", "")
+                    alt = alternatives[0]
+                    transcript = alt.get("transcript", "")
+                    confidence = alt.get("confidence", 1.0)
+                    
                     if transcript:
-                        # print(f"[Deepgram] Transcripción: {transcript}", file=sys.stderr) 
+                        # Guardar en base de datos
+                        session.save_transcription(transcript, confidence)
+                        
+                        # Enviar al overlay
                         print(transcript) 
                         sys.stdout.flush()
     except websockets.exceptions.ConnectionClosed:
@@ -126,8 +141,14 @@ async def run_session():
         print(f"Error de conexión WebSocket: {e}", file=sys.stderr)
         raise e # Relanzar para que el bucle de reintento lo capture
 
+import monitor
+
 async def main_loop():
-    """Bucle principal con reconexión."""
+    """Bucle principal con reconexión y monitoreo."""
+    
+    # Iniciar tarea de monitoreo visual en paralelo
+    monitor_task = asyncio.create_task(monitor.monitor_loop(session, interval=1.5))
+    
     while True:
         try:
             await run_session()
@@ -135,15 +156,42 @@ async def main_loop():
             print("Intentando reconectar en 3 segundos...", file=sys.stderr)
             await asyncio.sleep(3)
         else:
-            # Si run_session termina sin error (raro en streaming infinito),
-            # esperamos un poco antes de reabrir
             await asyncio.sleep(1)
+
 
 if __name__ == '__main__':
     # Configurar Loop
     loop = asyncio.new_event_loop()
     asyncio.set_event_loop(loop)
     
+import visual_extractor
+
+# ...
+
+if __name__ == '__main__':
+    # Configurar Loop
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    
+    # --- GESTION DE SESIÓN ---
+    print("\n" + "="*40, file=sys.stderr)
+    
+    # Intento 1: Detección Visual
+    print("Buscando Vicidial en pantalla...", file=sys.stderr)
+    detected_id = visual_extractor.get_vicidial_context()
+    
+    if detected_id:
+        print(f"¡CONTEXTO DETECTADO! -> {detected_id}", file=sys.stderr)
+        session_id = session.start_new_session(detected_id)
+    else:
+        # Fallback manual
+        custom_id = input("No se detectó Vicidial. Ingrese CÓDIGO (o Enter): ").strip()
+        session_id = session.start_new_session(custom_id if custom_id else None)
+        
+    print(f"Sesión activa: {session_id}", file=sys.stderr)
+    print("="*40 + "\n", file=sys.stderr)
+    # -------------------------
+
     # Configurar Audio
     device_idx = get_input_device_index()
     
@@ -160,3 +208,13 @@ if __name__ == '__main__':
         pass
     except Exception as e:
         print(f"Error fatal iniciando audio: {e}", file=sys.stderr)
+    finally:
+        # Mostrar resumen al cerrar
+        stats = session.get_summary_stats()
+        print("\n" + "="*40, file=sys.stderr)
+        print("RESUMEN DE SESIÓN:", file=sys.stderr)
+        print(f"ID: {session_id}", file=sys.stderr)
+        print(f"Frases capturadas: {stats.get('total_phrases', 0)}", file=sys.stderr)
+        print(f"Confianza promedio: {stats.get('avg_confidence', 0):.2f}", file=sys.stderr)
+        print("Datos guardados en 'intel_subs.db'", file=sys.stderr)
+        print("="*40 + "\n", file=sys.stderr)
