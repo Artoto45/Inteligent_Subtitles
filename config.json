@@ -1,0 +1,10 @@
+{
+    "deepgram_model": "nova-3",
+    "language": "en",
+    "encoding": "linear16",
+    "sample_rate": 16000,
+    "smart_format": true,
+    "audio_device_search_term": "Voicemeeter Out B1",
+    "subtitle_cleanup_delay_ms": 5000,
+    "debug_mode": false
+}
