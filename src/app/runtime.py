@@ -48,6 +48,8 @@ class StreamSpec:
 
 
 from src.ai.rebuttal_engine import RebuttalEngine
+from src.ai.sentiment import LocalSentiment
+from src.ai.economics import NetProfitEngine
 
 class AppRuntime:
     def __init__(self, config: dict):
@@ -62,11 +64,14 @@ class AppRuntime:
         self.config = config
         self.session = SessionManager()
         self.stop_event = asyncio.Event()
+        self.rebuttal_engine = RebuttalEngine()
+        self.local_sentiment = LocalSentiment()  # v12.1: Local Sentiment Adapter
         self.call_stop_event = asyncio.Event() 
         self.call_stop_event.set() # Inicialmente IDLE (Stop)
         
-        # 2. Initialize AI (Now it can see the keys)
-        self.rebuttal_engine = RebuttalEngine()
+        # v12.2: Cost Tracking Engine
+        self.profit_engine = NetProfitEngine()
+        
 
         # Voicemeeter controller (opcional)
         self.vm_ctrl = VoicemeeterController(config)
@@ -178,14 +183,19 @@ class AppRuntime:
                 # Phase 18: Feed Client speech to context logic
                 self.rebuttal_engine.add_context("client", text)
 
+                # v12.1: Local Sentiment Analysis
+                sentiment_result = self.local_sentiment.analyze(text)
+                local_sentiment = sentiment_result["label"]
+                log_stderr(f"[Sentiment] Local: {local_sentiment} (Score: {sentiment_result['score']:.2f})")
+
                 # PROTOCOL: Split View Overlay
                 caption_stdout(f"TRANSCRIPT: {text}") 
                 
                 # DEBUG LOG: Verify text reached AI
                 log_stderr(f"[Transcript] Client: '{text}' (Conf: {confidence:.2f})")
                 
-                # AI PROCESSING
-                ai_result = self.rebuttal_engine.process(text, sentiment=sentiment)
+                # AI PROCESSING (Now with local sentiment)
+                ai_result = self.rebuttal_engine.process(text, sentiment=local_sentiment)
                 if ai_result:
                     suggestion = ai_result["suggestion"]
                     suggestion_id = ai_result["id"]
@@ -208,6 +218,12 @@ class AppRuntime:
                 source=ai_result.get("source") if ai_result else None,
                 matched_pattern=ai_result.get("matched_pattern") if ai_result else None
             )
+            
+            # v12.2: Real-time Cost Tracking
+            # Estimate audio duration from word count (~150 words/min = 2.5 words/sec)
+            word_count = len(text.split())
+            estimated_seconds = max(1, word_count / 2.5)  # At least 1 second per utterance
+            self.profit_engine.log_cost(audio_seconds=estimated_seconds)
 
         # Iniciamos el cliente pero la URL puede necesitar ajuste dinámico
         dg = DeepgramWSClient(self.dg_cfg, label=spec.label, on_transcript=on_transcript, log=log_stderr)

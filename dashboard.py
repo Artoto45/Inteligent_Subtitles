@@ -337,8 +337,28 @@ else:
             help="If you work 22 days like this")
 
     st.markdown("---")
+    
+    # 2. REVENUE & COST BREAKDOWN (v12.3)
+    st.subheader("💰 Revenue & Costs")
+    r1, r2, r3, r4 = st.columns(4)
+    with r1:
+        base_rev = pnl.get('base_revenue', 0)
+        st.metric("Hourly Earnings", f"${base_rev:.2f}", 
+            help=f"$4/hr × {pnl.get('elapsed_hours', 0):.1f} hrs")
+    with r2:
+        bonus_rev = pnl.get('bonus_revenue', 0)
+        st.metric("Transfer Bonuses", f"${bonus_rev:.2f}",
+            help="EN×$0.50 + ES×$0.25 + Sales×$5")
+    with r3:
+        cost_dg = pnl.get('cost_deepgram', pnl.get('cost', 0))
+        st.metric("Deepgram Cost", f"${cost_dg:.3f}")
+    with r4:
+        cost_ai = pnl.get('cost_ai', 0)
+        st.metric("AI Cost (OpenAI)", f"${cost_ai:.4f}")
 
-    # 2. EFFICIENCY DASHBOARD
+    st.markdown("---")
+
+    # 3. EFFICIENCY DASHBOARD
     c1, c2, c3, c4 = st.columns(4)
     with c1: 
         st.metric("Profit Margin", f"{kpis['margin_pct']:.1f}%", help="% of Revenue kept as Profit")

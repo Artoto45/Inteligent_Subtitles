@@ -8,8 +8,9 @@ COST_DEEPGRAM_PER_MIN = 0.0086 # $0.0043 x 2 streams (approx)
 COST_EMBEDDING_PER_1K = 0.00002
 
 # Revenue Constants
-REV_TRANSFER_EN = 0.50
-REV_TRANSFER_ES = 0.25
+REV_HOURLY_RATE = 4.00  # v12.3: User's hourly connection rate
+REV_TRANSFER_EN = 0.50  # Bonus per English transfer
+REV_TRANSFER_ES = 0.25  # Bonus per Spanish transfer
 REV_SALE = 5.00
 
 # Goals
@@ -119,15 +120,7 @@ class NetProfitEngine:
 
     def calculate_pnl(self):
         """
-        Returns full P&L dict:
-        {
-            "revenue": float,
-            "cost": float,
-            "net_profit": float,
-            "is_unlocked": bool,
-            "goal_progress": int,
-            "goal_target": int
-        }
+        Returns full P&L dict with hourly-based revenue model.
         """
         metrics = self.get_daily_metrics()
         
@@ -136,26 +129,47 @@ class NetProfitEngine:
         is_saturday = (weekday == 5)
         target = GOAL_SAT if is_saturday else GOAL_LV
         
-        # 2. Check Unlock
+        # 2. Check Unlock (for bonus transfers)
         count_en = metrics["en"]
         is_unlocked = count_en >= target
         
-        # 3. Calculate Revenue
-        revenue = 0.0
+        # 3. Calculate Elapsed Hours (shift start assumed at 9 AM local)
+        now = datetime.datetime.now()
+        shift_start = now.replace(hour=9, minute=0, second=0, microsecond=0)
+        if now < shift_start:
+            elapsed_hours = 0.0
+        else:
+            elapsed_hours = min(8.0, (now - shift_start).total_seconds() / 3600)
+        
+        # 4. Calculate Revenue (Hourly + Bonuses)
+        # Base revenue: $4/hr for connection time
+        base_revenue = elapsed_hours * REV_HOURLY_RATE
+        
+        # Bonus revenue: Transfer bonuses (only if unlocked)
+        bonus_revenue = 0.0
         if is_unlocked:
-            revenue += count_en * REV_TRANSFER_EN
-            revenue += metrics["es"] * REV_TRANSFER_ES
-            revenue += metrics["sales"] * REV_SALE
+            bonus_revenue += count_en * REV_TRANSFER_EN
+            bonus_revenue += metrics["es"] * REV_TRANSFER_ES
+            bonus_revenue += metrics["sales"] * REV_SALE
+        
+        total_revenue = base_revenue + bonus_revenue
             
-        # 4. Calculate Costs
-        total_cost = metrics["cost_audio"] + metrics["cost_ai"]
+        # 5. Calculate Costs (Deepgram + AI)
+        cost_deepgram = metrics["cost_audio"]
+        cost_ai = metrics["cost_ai"]
+        total_cost = cost_deepgram + cost_ai
         
         return {
-            "revenue": revenue,
+            "revenue": total_revenue,
+            "base_revenue": base_revenue,
+            "bonus_revenue": bonus_revenue,
             "cost": total_cost,
-            "net_profit": revenue - total_cost,
+            "cost_deepgram": cost_deepgram,
+            "cost_ai": cost_ai,
+            "net_profit": total_revenue - total_cost,
             "is_unlocked": is_unlocked,
             "goal_progress": count_en,
             "goal_target": target,
+            "elapsed_hours": elapsed_hours,
             "metrics": metrics
         }
