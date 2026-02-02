@@ -39,6 +39,13 @@ def get_vicidial_context():
                 curr = curr.GetNextSiblingControl()
             return ""
 
+        # 0. Estrategia Título (Ideal para Mock y pestañas activas)
+        # Algunos navegadores ponen el título de la página en el título de la ventana
+        import re
+        title_phone = re.search(r'\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}', window.Name)
+        if title_phone:
+             return f"Call-{title_phone.group(0)}"
+
         # 2. Estrategia Principal: STATUS Line
         # Chrome accessibility trees are DEEP.
         # print("Buscando linea de STATUS (profundidad 60)...", file=sys.stderr)

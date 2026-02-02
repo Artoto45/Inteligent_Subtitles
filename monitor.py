@@ -2,6 +2,18 @@ import asyncio
 import visual_extractor
 import sys
 
+import comtypes
+
+def safe_visual_scan():
+    """Wrapper to initialize COM in the worker thread."""
+    try:
+        comtypes.CoInitialize()
+        return visual_extractor.get_vicidial_context()
+    except Exception as e:
+        # print(f"COM Error: {e}", file=sys.stderr)
+        pass
+    return None
+
 async def monitor_loop(session_manager, interval=1.0):
     """
     Loop infinito que vigila cambios en la pantalla de Vicidial.
@@ -13,9 +25,8 @@ async def monitor_loop(session_manager, interval=1.0):
     while True:
         try:
             # 1. Escanear pantalla
-            # Usamos un executor para no bloquear el loop principal asyncio
-            # ya que visual_extractor usa librerías bloqueantes (uiautomation/comtypes)
-            new_id = await asyncio.to_thread(visual_extractor.get_vicidial_context)
+            # Usamos safe_visual_scan para asegurar COM
+            new_id = await asyncio.to_thread(safe_visual_scan)
             
             # 2. Lógica de Cambio
             if new_id:

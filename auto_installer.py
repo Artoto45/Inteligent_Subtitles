@@ -9,6 +9,10 @@ REQUIRED = [
     ('numpy', 'numpy'),
     ('dotenv', 'python-dotenv'),
     ('uiautomation', 'uiautomation'),
+    ('voicemeeterlib', 'voicemeeter-api'),
+    ('win32com', 'pywin32'),
+    ('streamlit', 'streamlit'),
+    ('pandas', 'pandas'),
     # Tkinter es nativo de Python
 ]
 

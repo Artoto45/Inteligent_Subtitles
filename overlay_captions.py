@@ -1,5 +1,6 @@
 import sys
 import tkinter as tk
+from tkinter import ttk
 from threading import Thread
 import queue
 import json
@@ -13,18 +14,21 @@ def load_config():
         return {}
 
 CONFIG = load_config()
-CLEANUP_MS = CONFIG.get("subtitle_cleanup_delay_ms", 5000)
+CLEANUP_MS = CONFIG.get("subtitle_cleanup_delay_ms", 10000)
 
 # Estilos
-FONT_STYLE = ("Arial", 16, "bold")
+FONT_CLIENT = ("Arial", 16, "bold")
+FONT_AI = ("Arial", 14, "italic")
 BG_COLOR = "black"
-TEXT_COLOR = "#FFFF00" # Amarillo para mejor contraste, o blanco puro
-INITIAL_ALPHA = 0.8
+TEXT_CLIENT_COLOR = "#FFFF00" # Amarillo
+TEXT_AI_COLOR = "#00FFFF"     # Cyan
+INITIAL_ALPHA = 0.85
 
 class SubtitleOverlay:
     def __init__(self, root):
         self.root = root
-        self.last_update_time = time.time()
+        self.last_client_update = time.time()
+        self.last_ai_update = time.time()
         
         self.setup_window()
         self.create_widgets()
@@ -50,9 +54,9 @@ class SubtitleOverlay:
         screen_width = self.root.winfo_screenwidth()
         screen_height = self.root.winfo_screenheight()
         width = 1000
-        height = 150
+        height = 200 # Taller for split view
         x = (screen_width // 2) - (width // 2)
-        y = screen_height - 250
+        y = screen_height - 300
         self.root.geometry(f"{width}x{height}+{x}+{y}")
         
         # Drag & Drop
@@ -60,16 +64,37 @@ class SubtitleOverlay:
         self.root.bind("<B1-Motion>", self.do_move)
 
     def create_widgets(self):
-        self.label = tk.Label(
-            self.root, 
-            text="... Esperando audio ...", 
-            font=FONT_STYLE, 
-            fg=TEXT_COLOR, 
+        # Container
+        self.main_frame = tk.Frame(self.root, bg=BG_COLOR)
+        self.main_frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=5)
+
+        # 1. TOP: Client Speech
+        self.client_label = tk.Label(
+            self.main_frame, 
+            text="... Listening ...", 
+            font=FONT_CLIENT, 
+            fg=TEXT_CLIENT_COLOR, 
             bg=BG_COLOR,
             wraplength=950,
             justify="center"
         )
-        self.label.pack(expand=True, fill='both', padx=20, pady=20)
+        self.client_label.pack(side=tk.TOP, fill=tk.BOTH, expand=True)
+
+        # Separator (Visual)
+        self.separator = tk.Frame(self.main_frame, bg="#333", height=2)
+        self.separator.pack(fill=tk.X, pady=5)
+
+        # 2. BOTTOM: AI Rebuttal
+        self.ai_label = tk.Label(
+            self.main_frame, 
+            text="", 
+            font=FONT_AI, 
+            fg=TEXT_AI_COLOR, 
+            bg=BG_COLOR,
+            wraplength=950,
+            justify="center"
+        )
+        self.ai_label.pack(side=tk.BOTTOM, fill=tk.BOTH, expand=True)
         
         # Botón cerrar
         close_btn = tk.Button(
@@ -79,8 +104,7 @@ class SubtitleOverlay:
             bg="#333", 
             fg="white", 
             bd=0,
-            activebackground="#555",
-            activeforeground="white",
+            activebackground="#555", 
             font=("Arial", 10)
         )
         close_btn.place(x=970, y=5, width=25, height=25)
@@ -107,7 +131,6 @@ class SubtitleOverlay:
         except Exception:
             pass
         finally:
-            # Si el stdin se cierra (backend muere), cerramos la app
             if self.running:
                 self.msg_queue.put("__CLOSE__")
 
@@ -119,8 +142,22 @@ class SubtitleOverlay:
                     self.close_app()
                     return
                 
-                self.label.config(text=msg)
-                self.last_update_time = time.time()
+                # Protocol Parsing
+                if msg.startswith("TRANSCRIPT:"):
+                    clean_text = msg.replace("TRANSCRIPT:", "").strip()
+                    self.client_label.config(text=clean_text)
+                    self.last_client_update = time.time()
+                
+                elif msg.startswith("SUGGESTION:"):
+                    clean_text = msg.replace("SUGGESTION:", "").strip()
+                    self.ai_label.config(text=f"💡 {clean_text}")
+                    self.last_ai_update = time.time()
+                    
+                else:
+                    # Fallback (Legacy or Plain Print)
+                    if msg.startswith(">"): self.client_label.config(text=msg)
+                    else: print(msg) # Ignorar stderr logs en UI
+
         except queue.Empty:
             pass
         
@@ -128,11 +165,18 @@ class SubtitleOverlay:
             self.root.after(50, self.check_queue)
 
     def cleanup_check(self):
-        """Borra el texto si pasó mucho tiempo."""
-        if time.time() - self.last_update_time > (CLEANUP_MS / 1000.0):
-            current_text = self.label.cget("text")
-            if current_text != "":
-                 self.label.config(text="")
+        """Borra texto viejo."""
+        now = time.time()
+        
+        # Limpiar Cliente
+        if now - self.last_client_update > (CLEANUP_MS / 1000.0):
+            if self.client_label.cget("text") != "":
+                 self.client_label.config(text="")
+        
+        # Limpiar AI (dura un poco más, por ejemplo +5s extra)
+        if now - self.last_ai_update > ((CLEANUP_MS + 5000) / 1000.0):
+            if self.ai_label.cget("text") != "":
+                 self.ai_label.config(text="")
         
         if self.running:
             self.root.after(1000, self.cleanup_check)
@@ -148,4 +192,5 @@ if __name__ == "__main__":
         app = SubtitleOverlay(root)
         root.mainloop()
     except Exception as e:
-        pass
+        with open("overlay_crash.log", "w") as f:
+            f.write(str(e))

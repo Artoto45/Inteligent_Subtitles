@@ -1,10 +1,32 @@
 {
-    "deepgram_model": "nova-3",
-    "language": "en",
-    "encoding": "linear16",
-    "sample_rate": 16000,
-    "smart_format": true,
-    "audio_device_search_term": "Voicemeeter Out B1",
-    "subtitle_cleanup_delay_ms": 5000,
-    "debug_mode": false
+    "deepgram_api_key": "DEEPGRAM_API_KEY",
+    "vicidial_url": "https://vicidial.example.com",
+    "monitor_region": [
+        0,
+        0,
+        1920,
+        1080
+    ],
+    "mode": "operation",
+    "voicemeeter": {
+        "enabled": true,
+        "kind": "banana",
+        "patch_on_call_profile": "call",
+        "patch_idle_profile": "idle",
+        "client_device_name_substr": "Voicemeeter Out B1",
+        "agent_device_name_substr": "Voicemeeter Out B2",
+        "strip_map": {
+            "mic_strip": 0,
+            "vaio_strip": 3
+        },
+        "bus_map": {
+            "b1_bus": 0
+        },
+        "defaults": {
+            "mic_gain_db": 0.0,
+            "vaio_gain_db": 0.0,
+            "mute_mic_when_idle": true
+        }
+    },
+    "startup_mode": "warm_up"
 }

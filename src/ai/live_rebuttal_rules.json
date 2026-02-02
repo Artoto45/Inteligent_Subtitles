@@ -1,0 +1,335 @@
+[
+    {
+        "id": "not_interested",
+        "patterns": [
+            "no.*interesa",
+            "no.*quiero",
+            "no.*gracias"
+        ],
+        "variations": [
+            {
+                "id": "not_interested_empathy",
+                "text": "Entiendo, muchos clientes dicen lo mismo al principio. Solo le pido 30 segundos para mostrarle por qué somos diferentes."
+            },
+            {
+                "id": "not_interested_authority",
+                "text": "Le comprendo. Pero la razón de mi llamada es precisamente porque su perfil califica para un beneficio exclusivo que expira hoy."
+            }
+        ],
+        "category": "objection",
+        "semantic_anchor": "no me interesa no quiero nada no gracias"
+    },
+    {
+        "id": "not_interested_en",
+        "patterns": [
+            "not.*interested",
+            "no.*thanks",
+            "don't.*want",
+            "not.*looking.*for",
+            "no.*need",
+            "don't.*need"
+        ],
+        "variations": [
+            {
+                "id": "not_interested_empathy_en",
+                "text": "I understand, many clients say the same at first. I just ask for 30 seconds to show you why we are different."
+            },
+            {
+                "id": "not_interested_authority_en",
+                "text": "I get it. But the reason for my call is precisely because your profile helps you qualify for an exclusive benefit expiring today."
+            }
+        ],
+        "category": "objection",
+        "semantic_anchor": "not interested no thanks i don't want anything not looking for services"
+    },
+    {
+        "id": "busy",
+        "patterns": [
+            "ocupad",
+            "trabaj",
+            "manejando",
+            "reunion",
+            "no.*puedo.*hablar",
+            "llamame.*luego",
+            "apurado",
+            "prisa"
+        ],
+        "variations": [
+            {
+                "id": "busy_reschedule",
+                "text": "Entiendo totalmente. ¿Le parece mejor si le llamo mañana a esta misma hora o prefiere por la tarde?"
+            },
+            {
+                "id": "busy_value",
+                "text": "Se lo prometo, seré brevísimo. Solo necesito 30 segundos para decirle por qué le conviene escucharnos hoy."
+            }
+        ],
+        "category": "logistics",
+        "semantic_anchor": "estoy muy ocupado no puedo hablar ahora estoy trabajando tengo prisa mi agenda esta llena no tengo tiempo"
+    },
+    {
+        "id": "busy_en",
+        "patterns": [
+            "busy",
+            "working",
+            "driving",
+            "meeting",
+            "can't.*talk",
+            "call.*back"
+        ],
+        "variations": [
+            {
+                "id": "busy_reschedule_en",
+                "text": "I totally understand. Would it be better if I call you back tomorrow at this time, or would you prefer the afternoon?"
+            },
+            {
+                "id": "busy_value_en",
+                "text": "I promise, I'll be brief. I just need 30 seconds to tell you why it's worth listening to us today."
+            }
+        ],
+        "category": "logistics",
+        "semantic_anchor": "i am busy i can't talk right now i am working driving in a meeting call me back"
+    },
+    {
+        "id": "where_info",
+        "patterns": [
+            "donde.*sacaste.*numero",
+            "quien.*dio.*datos",
+            "como.*tienes.*informacion"
+        ],
+        "variations": [
+            {
+                "id": "where_info_database",
+                "text": "Buena pregunta. Su número aparece en nuestra base de datos de clientes pre-calificados para ofertas especiales."
+            },
+            {
+                "id": "where_info_transparency",
+                "text": "Trabajamos con registros públicos de consumidores interesados en mejorar sus servicios. Todo es 100% legal y regulado."
+            }
+        ],
+        "category": "trust",
+        "semantic_anchor": "de donde sacaste mi numero quien te dio mis datos como conseguiste mi contacto"
+    },
+    {
+        "id": "where_info_en",
+        "patterns": [
+            "how.*get.*number",
+            "who.*gave.*info",
+            "where.*you.*get"
+        ],
+        "variations": [
+            {
+                "id": "where_info_database_en",
+                "text": "Good question. Your number appears in our database of pre-qualified clients for special offers."
+            },
+            {
+                "id": "where_info_transparency_en",
+                "text": "We work with public records of consumers interested in improving their services. Everything is 100% legal and regulated."
+            }
+        ],
+        "category": "trust",
+        "semantic_anchor": "how did you get my number who gave you my info where did check this data"
+    },
+    {
+        "id": "already_have",
+        "patterns": [
+            "ya.*tengo",
+            "tengo.*(servicio|cobertura|proveedor|contrato)",
+            "ya.*cuento.*con",
+            "estoy.*cubierto"
+        ],
+        "variations": [
+            {
+                "id": "already_have_compare",
+                "text": "Qué bueno. Muchos de mis clientes también tenían servicio, pero se cambiaron al ver el ahorro que ofrecemos. ¿Le puedo decir el precio?"
+            },
+            {
+                "id": "already_have_benefit",
+                "text": "Perfecto, eso habla bien de usted. Pero la mayoría no sabe que están pagando de más. ¿Me permite compararlo sin compromiso?"
+            }
+        ],
+        "category": "product",
+        "semantic_anchor": "ya tengo un servicio de estos no necesito otro ya estoy cubierto con otra empresa"
+    },
+    {
+        "id": "already_have_en",
+        "patterns": [
+            "already.*have",
+            "have.*service",
+            "current.*provider"
+        ],
+        "variations": [
+            {
+                "id": "already_have_compare_en",
+                "text": "That's great. Many of my clients also had service, but they switched when they saw the savings we offer. May I tell you the price?"
+            },
+            {
+                "id": "already_have_benefit_en",
+                "text": "Perfect, that speaks well of you. But most people don't know they are overpaying. May I compare it without obligation?"
+            }
+        ],
+        "category": "product",
+        "semantic_anchor": "i already have a service i don't need another one i am covered with another company"
+    },
+    {
+        "id": "third_party",
+        "patterns": [
+            "no.*esta",
+            "soy.*(esposa|marido|hijo|hermano|mama|papa)",
+            "compañero",
+            "salio",
+            "no.*se.*encuentra"
+        ],
+        "variations": [
+            {
+                "id": "third_party_pivot",
+                "text": "Entiendo. Quizás usted pueda ayudarme entonces. Estamos ofreciendo beneficios para el hogar, ¿usted vive aquí también?"
+            },
+            {
+                "id": "third_party_schedule",
+                "text": "Ah, ya veo. ¿Sabe a qué hora podría encontrarlo? O si prefiere, le explico a usted de qué trata."
+            }
+        ],
+        "category": "gatekeeper",
+        "semantic_anchor": "el no esta ahora soy su esposa es mi hermano no se encuentra salio"
+    },
+    {
+        "id": "third_party_en",
+        "patterns": [
+            "not.*here",
+            "is.*not.*in",
+            "went.*work",
+            "gone",
+            "wife",
+            "husband",
+            "son",
+            "daughter"
+        ],
+        "variations": [
+            {
+                "id": "third_party_pivot_en",
+                "text": "I understand. Maybe you can help me then. We are offering home benefits, do you live here properly too?"
+            },
+            {
+                "id": "third_party_schedule_en",
+                "text": "Ah, I see. Do you know what time I might catch them? Or if you prefer, I can explain to you what this is about."
+            }
+        ],
+        "category": "gatekeeper",
+        "semantic_anchor": "he is not here right now she is gone i am the wife husband son daughter"
+    },
+    {
+        "id": "wrong_number",
+        "patterns": [
+            "no.*soy",
+            "equivocad",
+            "persona.*incorrecta",
+            "buscan.*otro",
+            "no.*hay.*ningun",
+            "mal.*contacto",
+            "no.*conozco",
+            "nadie.*con.*ese.*nombre",
+            "confundi",
+            "error"
+        ],
+        "variations": [
+            {
+                "id": "wrong_number_verify",
+                "text": "Mil disculpas. Para actualizar mi sistema y no volver a molestar: ¿Es este un número residencial o de negocios?"
+            },
+            {
+                "id": "wrong_number_opportunity",
+                "text": "Qué pena, error de digitación. Pero ya que contestó... ¿le interesaría escuchar una oferta para este número?"
+            }
+        ],
+        "category": "logistics",
+        "semantic_anchor": "no soy la persona que buscan estan equivocados se confundieron de numero no conozco a esa persona nada que ver este no es el numero"
+    },
+    {
+        "id": "wrong_number_en",
+        "patterns": [
+            "wrong.*number",
+            "mistake",
+            "not.*him",
+            "don't.*know",
+            "nobody.*name"
+        ],
+        "variations": [
+            {
+                "id": "wrong_number_verify_en",
+                "text": "A thousand apologies. To update my system and not bother you again: Is this a residential or business number?"
+            },
+            {
+                "id": "wrong_number_opportunity_en",
+                "text": "What a pity, dialing error. But since you answered... would you be interested in hearing an offer for this number?"
+            }
+        ],
+        "category": "logistics",
+        "semantic_anchor": "wrong number you have the wrong person i don't know him mistake nobody by that name"
+    },
+    {
+        "id": "identity",
+        "patterns": [
+            "quien.*habla",
+            "quien.*eres",
+            "con.*quien.*blo",
+            "de.*parte.*de",
+            "nombre.*empresa"
+        ],
+        "variations": [
+            {
+                "id": "identity_reason",
+                "text": "Soy un especialista asignado a su caso. Le llamo para verificar si recibió la notificación sobre sus beneficios pendientes."
+            },
+            {
+                "id": "identity_company",
+                "text": "Llamo de la oficina de beneficios estatales. Mi trabajo es asegurarme de que usted reciba lo que le corresponde hoy."
+            }
+        ],
+        "category": "trust",
+        "semantic_anchor": "quien habla quien es usted de donde llaman como se llama la empresa"
+    },
+    {
+        "id": "identity_en",
+        "patterns": [
+            "who.*is.*this",
+            "who.*calling",
+            "who.*are.*you",
+            "what.*company",
+            "name.*please"
+        ],
+        "variations": [
+            {
+                "id": "identity_reason_en",
+                "text": "I am a specialist assigned to your case. I'm calling to verify if you received the notification about your pending benefits."
+            },
+            {
+                "id": "identity_company_en",
+                "text": "I'm calling from the benefits office. My job is to ensure you receive what you qualify for today."
+            }
+        ],
+        "category": "trust",
+        "semantic_anchor": "who is this who is calling who are you what company is this"
+    },
+    {
+        "id": "language_barrier_en",
+        "patterns": [
+            "speak.*spanish",
+            "spanish.*please",
+            "no.*speak.*english",
+            "español"
+        ],
+        "variations": [
+            {
+                "id": "lang_barrier_polite",
+                "text": "I apologize, I only speak English but I can explain this very simply. It's about a state benefit."
+            },
+            {
+                "id": "lang_barrier_transfer",
+                "text": "I understand. Let me see if I can find someone who speaks Spanish, but first let me tell you the reason for my call."
+            }
+        ],
+        "category": "logistics",
+        "semantic_anchor": "do you speak spanish i don't speak english spanish please"
+    }
+]
