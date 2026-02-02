@@ -331,5 +331,83 @@
         ],
         "category": "logistics",
         "semantic_anchor": "do you speak spanish i don't speak english spanish please"
+    },
+    {
+        "id": "greeting_confirmation_en",
+        "patterns": [
+            "^hello.*yes",
+            "^yes.*speaking",
+            "^hello.*this is",
+            "^yes this is"
+        ],
+        "variations": [
+            {
+                "id": "greeting_proceed",
+                "text": "Perfect! The reason for my call today is regarding a notification we sent about your pending benefits..."
+            }
+        ],
+        "category": "opening",
+        "semantic_anchor": "hello yes i am speaking this is he this is she",
+        "_emergent": true,
+        "_frequency": 21
+    },
+    {
+        "id": "acknowledgment_continue_en",
+        "patterns": [
+            "^uh-?huh$",
+            "^okay$",
+            "^mhm+$",
+            "^mm-?hm+$",
+            "^right$",
+            "^go on$"
+        ],
+        "variations": [
+            {
+                "id": "ack_continue",
+                "text": "[CONTINUE - Client is listening. Proceed with your pitch.]"
+            }
+        ],
+        "category": "signal",
+        "semantic_anchor": "uh huh okay mhm right go on continue",
+        "_emergent": true,
+        "_frequency": 13
+    },
+    {
+        "id": "closing_thanks_en",
+        "patterns": [
+            "thank.*you.*bye",
+            "okay.*bye",
+            "^bye bye$",
+            "^goodbye$",
+            "thank you so much"
+        ],
+        "variations": [
+            {
+                "id": "closing_polite",
+                "text": "[CLOSING - Client is ending call. Thank them for their time and end professionally.]"
+            }
+        ],
+        "category": "closing",
+        "semantic_anchor": "thank you bye goodbye have a nice day",
+        "_emergent": true,
+        "_frequency": 15
+    },
+    {
+        "id": "spanish_thanks_es",
+        "patterns": [
+            "^gracias$",
+            "bien.*gracias",
+            "muchas gracias"
+        ],
+        "variations": [
+            {
+                "id": "spanish_detected_thanks",
+                "text": "[SPANISH DETECTED - Client speaking Spanish. Consider transfer to Spanish queue if available.]"
+            }
+        ],
+        "category": "language",
+        "semantic_anchor": "gracias bien gracias muchas gracias",
+        "_emergent": true,
+        "_frequency": 5
     }
 ]
