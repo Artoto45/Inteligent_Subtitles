@@ -3,6 +3,9 @@ import sqlite3
 import os
 import sys
 
+# Centralized DB path from main database module
+import database
+
 # Cost Constants
 COST_DEEPGRAM_PER_MIN = 0.0086 # $0.0043 x 2 streams (approx)
 COST_EMBEDDING_PER_1K = 0.00002
@@ -17,8 +20,6 @@ REV_SALE = 5.00
 GOAL_LV = 20
 GOAL_SAT = 10
 
-DB_FILE = "intel_subs.db"
-
 class NetProfitEngine:
     def __init__(self):
         self._init_db()
@@ -27,7 +28,7 @@ class NetProfitEngine:
         self.usage_embedding_tok = 0
         
     def _get_conn(self):
-        return sqlite3.connect(DB_FILE, check_same_thread=False)
+        return sqlite3.connect(database.get_db_file(), check_same_thread=False)
 
     def _init_db(self):
         try:

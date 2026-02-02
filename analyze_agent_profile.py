@@ -4,10 +4,11 @@
 import sqlite3
 from collections import Counter
 
-DB_FILE = "intel_subs.db"
+# Centralized DB path from main database module
+import database
 
 def analyze_agent_profile():
-    conn = sqlite3.connect(DB_FILE)
+    conn = sqlite3.connect(database.get_db_file())
     c = conn.cursor()
     
     # 1. Get all agent text

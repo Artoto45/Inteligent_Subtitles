@@ -4,6 +4,9 @@ import json
 import uuid
 import sys
 
+# Centralized DB path from main database module
+import database
+
 # Blueprint v10.1 Section 3
 ALLOWED_DISPOSITIONS = {
     "XFER", "SPXFER", "A", "BLANK", "CALLBK", 
@@ -14,14 +17,12 @@ FORBIDDEN_DISPOSITIONS = {
     "SALE", "PDSALE", "CUSTO", "SPANIS", "N", "NP", "FLIP"
 }
 
-DB_FILE = "intel_subs.db"
-
 class TransferOutcomeModule:
     def __init__(self):
         self._init_db()
 
     def _get_conn(self):
-        return sqlite3.connect(DB_FILE, check_same_thread=False)
+        return sqlite3.connect(database.get_db_file(), check_same_thread=False)
 
     def _init_db(self):
         try:

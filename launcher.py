@@ -123,11 +123,11 @@ class LauncherApp:
         if self.vm_enabled_var.get():
             for child in self.vm_options_frame.winfo_children():
                 try: child.configure(state='normal')
-                except: pass
+                except tk.TclError: pass  # Widget doesn't support state config
         else:
             for child in self.vm_options_frame.winfo_children():
                 try: child.configure(state='disabled')
-                except: pass
+                except tk.TclError: pass  # Widget doesn't support state config
 
     def update_description(self, event):
         label = self.mode_var.get()

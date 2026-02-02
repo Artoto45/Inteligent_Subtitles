@@ -3,11 +3,11 @@ import datetime
 import os
 import sys
 
-# Reutilizamos la misma DB principal para no fragmentar datos
-DB_FILE = "intel_subs.db"
+# Centralized DB path from main database module
+import database
 
 def get_connection():
-    return sqlite3.connect(DB_FILE, timeout=10.0, check_same_thread=False)
+    return sqlite3.connect(database.get_db_file(), timeout=10.0, check_same_thread=False)
 
 def init_stats_tables():
     """Crea las tablas necesarias para el aprendizaje si no existen."""

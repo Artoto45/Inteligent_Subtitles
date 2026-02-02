@@ -7,6 +7,10 @@ import json
 # Configuración
 DB_FILE = "intel_subs.db" # Default Operation
 
+def get_db_file():
+    """Returns the current DB file path (for import by other modules)."""
+    return DB_FILE
+
 def set_db_mode(mode):
     """Cambia el archivo de DB según el modo (test/operation)."""
     global DB_FILE

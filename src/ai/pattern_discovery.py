@@ -13,7 +13,9 @@ from difflib import SequenceMatcher
 import json
 import os
 
-DB_FILE = "intel_subs.db"
+# Centralized DB path from main database module
+import database
+
 RULES_FILE = "src/ai/live_rebuttal_rules.json"
 
 class PatternDiscovery:
@@ -27,7 +29,7 @@ class PatternDiscovery:
         self.similarity_threshold = similarity_threshold
         
     def _get_conn(self):
-        return sqlite3.connect(DB_FILE, check_same_thread=False)
+        return sqlite3.connect(database.get_db_file(), check_same_thread=False)
     
     def _normalize(self, text: str) -> str:
         """Normalize text for comparison."""
