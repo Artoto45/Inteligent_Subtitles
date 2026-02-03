@@ -125,10 +125,80 @@ def get_vicidial_context():
 
     return None
 
+
+def get_disposition_call_id():
+    """
+    v12.5: Extract the Disposition Call ID from the green disposition screen.
+    Looks for text matching "DISPOSITION CALL : XXXXXXXXXX" pattern.
+    Returns the numeric ID or None if not found.
+    """
+    import re
+    
+    try:
+        auto.SetGlobalSearchTimeout(2.0)
+        
+        # Look for Vicidial/Agent window
+        window = auto.WindowControl(searchDepth=1, RegexName="(?i).*Agent web client.*")
+        if not window.Exists(0, 1):
+            window = auto.WindowControl(searchDepth=1, RegexName="(?i).*Vicidial.*")
+        
+        if not window.Exists(0, 1):
+            return None
+        
+        # Search for "DISPOSITION CALL" text pattern
+        dispo_el = window.TextControl(searchDepth=60, RegexName="(?i).*DISPOSITION.*CALL.*")
+        
+        if dispo_el.Exists(0, 1):
+            text = dispo_el.Name
+            # Extract numeric ID from "DISPOSITION CALL : 4099163677"
+            match = re.search(r'DISPOSITION\s*CALL\s*[:\s]*(\d+)', text, re.IGNORECASE)
+            if match:
+                dispo_id = match.group(1)
+                print(f"[Visual] Disposition Call ID: {dispo_id}", file=sys.stderr)
+                return dispo_id
+        
+        # Fallback: Search for just the numeric pattern near disposition text
+        all_text = window.TextControl(searchDepth=60, RegexName=r".*\d{7,12}.*")
+        if all_text.Exists(0, 1):
+            text = all_text.Name
+            # Look for long numeric IDs
+            match = re.search(r'\b(\d{7,12})\b', text)
+            if match:
+                return match.group(1)
+                
+    except Exception as e:
+        print(f"[Visual] Error reading disposition ID: {e}", file=sys.stderr)
+    
+    return None
+
+
+# Global state for current call tracking
+_current_disposition_id = None
+
+def set_current_disposition_id(dispo_id: str):
+    """Set the current disposition ID when detected."""
+    global _current_disposition_id
+    _current_disposition_id = dispo_id
+    print(f"[Visual] Current Disposition ID set: {dispo_id}", file=sys.stderr)
+
+def get_current_disposition_id() -> str:
+    """Get the current disposition ID."""
+    return _current_disposition_id
+
+
 if __name__ == "__main__":
     # Test rápido
+    print("Testing context extraction...")
     ctx = get_vicidial_context()
     if ctx:
         print(f"EXITO: Contexto extraído -> {ctx}")
     else:
         print("FALLO: No se pudo extraer contexto.")
+    
+    print("\nTesting disposition ID extraction...")
+    dispo = get_disposition_call_id()
+    if dispo:
+        print(f"EXITO: Disposition ID -> {dispo}")
+    else:
+        print("FALLO: No se pudo extraer Disposition ID.")
+

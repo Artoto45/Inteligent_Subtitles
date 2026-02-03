@@ -7,12 +7,22 @@ import time
 from business_logic import PayrollCalculator
 import src.ai.stats_db as stats_db
 from src.ai.economics import NetProfitEngine
+from src.ai.transfer_correlation import TransferCorrelationEngine
+
+# v12.5: Visual Extractor for Disposition ID capture
+try:
+    from visual_extractor import get_disposition_call_id
+except ImportError:
+    def get_disposition_call_id(): return None
 
 # Inicializar tablas de estadísticas
 stats_db.init_stats_tables()
 
 # Inicializar motor económico
 profit_engine = NetProfitEngine()
+
+# Inicializar motor de correlación (v12.5)
+correlation_engine = TransferCorrelationEngine()
 
 # Configuración
 st.set_page_config(
@@ -338,6 +348,75 @@ else:
 
     st.markdown("---")
     
+    # 2. TRANSFERS TODAY (v12.5)
+    st.subheader("📞 Transfers Today")
+    
+    try:
+        conn = get_connection()
+        
+        # Query transfer counts for today
+        df_transfers = pd.read_sql_query("""
+            SELECT 
+                disposition,
+                COUNT(*) as count
+            FROM transfer_log 
+            WHERE date(timestamp, 'localtime') = date('now', 'localtime')
+            GROUP BY disposition
+        """, conn)
+        
+        spxfer_count = 0
+        xfer_count = 0
+        
+        if not df_transfers.empty:
+            for _, row in df_transfers.iterrows():
+                if row['disposition'] == 'SPXFER':
+                    spxfer_count = row['count']
+                elif row['disposition'] == 'XFER':
+                    xfer_count = row['count']
+        
+        total_transfers = spxfer_count + xfer_count
+        
+        # Metrics Row
+        col_t1, col_t2, col_t3 = st.columns(3)
+        
+        with col_t1:
+            st.metric("🇪🇸 SPXFER (Español)", spxfer_count, 
+                delta=f"${spxfer_count * 0.75:.2f}" if spxfer_count > 0 else None)
+        
+        with col_t2:
+            st.metric("🇺🇸 XFER (Inglés)", xfer_count,
+                delta=f"${xfer_count * 0.50:.2f}" if xfer_count > 0 else None)
+        
+        with col_t3:
+            st.metric("📊 Total Transfers", total_transfers)
+        
+        # Recent Transfers Table
+        with st.expander("📋 Recent Transfers (Last 20)", expanded=False):
+            df_recent = pd.read_sql_query("""
+                SELECT 
+                    call_id,
+                    timestamp,
+                    disposition as type,
+                    outcome,
+                    json_extract(metadata, '$.disposition_call_id') as dispo_id,
+                    json_extract(metadata, '$.source') as source
+                FROM transfer_log 
+                ORDER BY timestamp DESC 
+                LIMIT 20
+            """, conn)
+            
+            if not df_recent.empty:
+                st.dataframe(df_recent, use_container_width=True, hide_index=True)
+            else:
+                st.info("No transfers registered yet. Use Ctrl+S/E in the Overlay or register from here.")
+        
+        conn.close()
+        
+    except Exception as e:
+        st.error(f"Error loading transfers: {e}")
+    
+    st.markdown("---")
+
     # 2. REVENUE & COST BREAKDOWN (v12.3)
     st.subheader("💰 Revenue & Costs")
     r1, r2, r3, r4 = st.columns(4)
@@ -380,6 +459,22 @@ else:
     # 3. TOM DISPOSITION PANEL (v10.1 OPS)
     from src.ai.transfer_outcome import TransferOutcomeModule
     tom = TransferOutcomeModule()
+    
+    # v12.5: Helper to get recent agent phrases for correlation
+    def get_recent_agent_phrases(limit=5):
+        try:
+            conn = database.get_connection()
+            c = conn.cursor()
+            c.execute("""
+                SELECT text FROM transcripts 
+                WHERE speaker = 'agent' AND text IS NOT NULL
+                ORDER BY timestamp DESC LIMIT ?
+            """, (limit,))
+            phrases = [r[0] for r in c.fetchall()]
+            conn.close()
+            return list(reversed(phrases))  # Oldest first
+        except:
+            return []
 
     with st.expander("📝 Disposition Console (TOM)", expanded=True):
         st.caption("Strict Compliance Mode Active")
@@ -388,17 +483,41 @@ else:
         c1, c2, c3 = st.columns(3)
         if c1.button("✅ XFER (English)"):
             try:
-                cid = tom.register_transfer("XFER")
+                # v12.5: Try to auto-capture Disposition ID from visible screen
+                dispo_id = get_disposition_call_id()
+                metadata = {"disposition_call_id": dispo_id} if dispo_id else {}
+                
+                cid = tom.register_transfer("XFER", metadata=metadata)
                 profit_engine.log_event("transfer_en")
-                st.toast(f"XFER Logged! ID: {cid}")
+                
+                # Capture phrases for correlation learning
+                phrases = get_recent_agent_phrases(5)
+                session_key = dispo_id if dispo_id else "active"
+                if phrases:
+                    correlation_engine.capture_pre_transfer_context(cid, session_key, phrases)
+                
+                dispo_msg = f" | Dispo: {dispo_id}" if dispo_id else ""
+                st.toast(f"XFER Logged! ID: {cid}{dispo_msg} (📝 {len(phrases)} phrases)")
                 time.sleep(0.5); st.rerun()
             except ValueError as e: st.error(str(e))
             
         if c2.button("✅ SPXFER (Spanish)"):
             try:
-                cid = tom.register_transfer("SPXFER")
+                # v12.5: Try to auto-capture Disposition ID
+                dispo_id = get_disposition_call_id()
+                metadata = {"disposition_call_id": dispo_id} if dispo_id else {}
+                
+                cid = tom.register_transfer("SPXFER", metadata=metadata)
                 profit_engine.log_event("transfer_es")
-                st.toast(f"SPXFER Logged! ID: {cid}")
+                
+                # Capture phrases for correlation learning
+                phrases = get_recent_agent_phrases(5)
+                session_key = dispo_id if dispo_id else "active"
+                if phrases:
+                    correlation_engine.capture_pre_transfer_context(cid, session_key, phrases)
+                
+                dispo_msg = f" | Dispo: {dispo_id}" if dispo_id else ""
+                st.toast(f"SPXFER Logged! ID: {cid}{dispo_msg} (📝 {len(phrases)} phrases)")
                 time.sleep(0.5); st.rerun()
             except ValueError as e: st.error(str(e))
             
@@ -434,22 +553,127 @@ else:
             
             if cols[1].button("💰 Sold", key=f"s_{pid}"):
                 tom.update_outcome(pid, "SALE")
-                # Credit the sale value if not already credited?
-                # For v10.1 assume Profit Engine tracks instant credit, this is just record keeping.
-                # OR we could move credit logic here. For now, keep it simple analytics.
-                st.toast("Marked as SALE")
+                # v12.5: Update correlation learning
+                correlation_engine.update_outcome(pid, "SALE")
+                st.toast("Marked as SALE ✅ Phrases analyzed!")
                 time.sleep(0.5); st.rerun()
                 
             if cols[2].button("🚫 No Sale", key=f"n_{pid}"):
                 tom.update_outcome(pid, "NO_SALE")
+                # v12.5: Update correlation learning
+                correlation_engine.update_outcome(pid, "NO_SALE")
                 st.toast("Marked as NO_SALE")
                 time.sleep(0.5); st.rerun()
     else:
         st.caption("No pending transfers to review.")
 
-    # 5. RAW LOGS
+    # 4.5 MANUAL VICIDIAL ID LOOKUP (v12.5)
+    st.divider()
+    st.subheader("🔍 Mark Outcome by Vicidial Call ID")
+    st.caption("Enter the Vicidial Call ID (e.g., 3528438962) to mark a specific call's outcome.")
+    
+    col_input, col_sale, col_nosale = st.columns([3, 1, 1])
+    
+    vici_call_id = col_input.text_input("Vicidial Call ID", placeholder="3528438962", key="vici_lookup")
+    
+    if vici_call_id:
+        # Try to find transcripts for this session/call
+        try:
+            conn = database.get_connection()
+            c = conn.cursor()
+            
+            # Look for transcripts matching this call ID (stored in session_id)
+            c.execute("""
+                SELECT COUNT(*), MIN(timestamp), MAX(timestamp)
+                FROM transcripts 
+                WHERE session_id LIKE ?
+            """, (f"%{vici_call_id}%",))
+            result = c.fetchone()
+            transcript_count = result[0]
+            
+            # Get agent phrases for this call
+            c.execute("""
+                SELECT text FROM transcripts 
+                WHERE session_id LIKE ? AND speaker = 'agent'
+                ORDER BY timestamp DESC LIMIT 5
+            """, (f"%{vici_call_id}%",))
+            agent_phrases = [r[0] for r in c.fetchall()]
+            conn.close()
+            
+            if transcript_count > 0:
+                st.success(f"✅ Found {transcript_count} transcripts for call {vici_call_id}")
+                
+                if col_sale.button("💰 SALE", key="vici_sale"):
+                    # Register a new transfer with this Vicidial ID and mark as SALE
+                    try:
+                        # Create transfer record with Vicidial ID
+                        from src.ai.transfer_outcome import TransferOutcomeModule
+                        tom_local = TransferOutcomeModule()
+                        # v12.5: Use standardized key 'disposition_call_id'
+                        cid = tom_local.register_transfer("XFER", metadata={"disposition_call_id": vici_call_id})
+                        
+                        # Capture phrases and mark as sale
+                        if agent_phrases:
+                            correlation_engine.capture_pre_transfer_context(cid, vici_call_id, list(reversed(agent_phrases)))
+                        
+                        tom_local.update_outcome(cid, "SALE")
+                        correlation_engine.update_outcome(cid, "SALE")
+                        
+                        st.toast(f"✅ Call {vici_call_id} marked as SALE! Phrases analyzed.")
+                        time.sleep(0.5); st.rerun()
+                    except Exception as e:
+                        st.error(f"Error: {e}")
+                
+                if col_nosale.button("🚫 NO SALE", key="vici_nosale"):
+                    try:
+                        from src.ai.transfer_outcome import TransferOutcomeModule
+                        tom_local = TransferOutcomeModule()
+                        # v12.5: Use standardized key 'disposition_call_id'
+                        cid = tom_local.register_transfer("XFER", metadata={"disposition_call_id": vici_call_id})
+                        
+                        if agent_phrases:
+                            correlation_engine.capture_pre_transfer_context(cid, vici_call_id, list(reversed(agent_phrases)))
+                        
+                        tom_local.update_outcome(cid, "NO_SALE")
+                        correlation_engine.update_outcome(cid, "NO_SALE")
+                        
+                        st.toast(f"❌ Call {vici_call_id} marked as NO_SALE")
+                        time.sleep(0.5); st.rerun()
+                    except Exception as e:
+                        st.error(f"Error: {e}")
+            else:
+                st.warning(f"⚠️ No transcripts found for call ID '{vici_call_id}'. Make sure the call was processed by the system.")
+        except Exception as e:
+            st.error(f"Lookup error: {e}")
+
+    # 5. PHRASE EFFECTIVENESS REPORT (v12.5)
+    st.divider()
+    st.subheader("🎯 Phrase Effectiveness (Transfer → Sale)")
+    
+    try:
+        report = correlation_engine.generate_insights_report()
+        
+        # Summary metrics
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Transfers Resolved", report.get('total_transfers_resolved', 0))
+        m2.metric("Sales", report.get('total_sales', 0))
+        m3.metric("Conversion Rate", report.get('overall_conversion_pct', '0%'))
+        
+        # Top phrases
+        top_phrases = report.get('top_phrases', [])
+        if top_phrases:
+            st.markdown("**🏆 Top Converting Phrases:**")
+            for i, p in enumerate(top_phrases[:5], 1):
+                phrase_display = p['phrase'][:60] + "..." if len(p['phrase']) > 60 else p['phrase']
+                st.markdown(f"{i}. **\"{phrase_display}\"** → {p['conversion_pct']} ({p['times_used']}×)")
+        else:
+            st.info("💡 Mark transfer outcomes above to start learning which phrases convert best!")
+    except Exception as e:
+        st.caption(f"Phrase analysis pending... ({str(e)[:40]})")
+
+    # 6. RAW LOGS
     st.divider()
     st.caption("System Status: OAM Watchdog Active 🟢")
 
 st.markdown("---")
-st.caption(f"DB Mode: {MODE} | Visual Extractor: Active")
+st.caption(f"DB Mode: {MODE} | Visual Extractor: Active | Correlation Learning: Active")

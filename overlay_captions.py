@@ -5,6 +5,7 @@ from threading import Thread
 import queue
 import json
 import time
+import os
 
 def load_config():
     try:
@@ -41,6 +42,14 @@ class SubtitleOverlay:
         self.listener_thread = Thread(target=self.read_stdin, daemon=True)
         self.listener_thread.start()
         
+        # Hotkeys (v12.5)
+        # Note: These only work if the window has focus.
+        # For global hotkeys without focus, we'd need 'keyboard' library, 
+        # but user asked for "keyboard command" from "subtitler", so this implies interaction.
+        self.root.bind("<Control-s>", lambda e: self.trigger_transfer("SPXFER"))
+        self.root.bind("<Control-e>", lambda e: self.trigger_transfer("XFER"))
+        self.root.bind("<Control-b>", lambda e: self.open_bulk_import_dialog())
+        
         # Loop de GUI
         self.check_queue()
         self.cleanup_check()
@@ -63,6 +72,141 @@ class SubtitleOverlay:
         self.root.bind("<Button-1>", self.start_move)
         self.root.bind("<B1-Motion>", self.do_move)
 
+    def trigger_transfer(self, category):
+        """Handle hotkey transfer registration."""
+        def _bg_register():
+            try:
+                # Lazy import
+                # Ensure src is reachable
+                sys.path.append(os.path.abspath(os.curdir)) 
+                
+                from src.ai.transfer_outcome import TransferOutcomeModule
+                from src.ai.financial_intelligence import get_profit_engine
+                import sqlite3
+                import database
+                
+                tom = TransferOutcomeModule()
+                profit = get_profit_engine()
+                
+                # Fetch latest disposition ID from DB (IPC via DB)
+                dispo_id = None
+                try:
+                    conn = sqlite3.connect(database.get_db_file(), timeout=10)
+                    c = conn.cursor()
+                    # Get latest active disposition from history (last 5 mins)
+                    c.execute("""
+                        SELECT disposition_call_id 
+                        FROM disposition_history 
+                        WHERE timestamp > datetime('now', '-5 minutes')
+                        ORDER BY timestamp DESC LIMIT 1
+                    """)
+                    row = c.fetchone()
+                    if row:
+                        dispo_id = row[0]
+                    conn.close()
+                except Exception as e:
+                    print(f"DB Error getting dispo: {e}")
+                
+                meta = {
+                    "source": "overlay_hotkey",
+                    "disposition_call_id": dispo_id
+                }
+                
+                tom.register_transfer(category, metadata=meta)
+                
+                # Update financials
+                evt = "transfer_es" if category == "SPXFER" else "transfer_en"
+                profit.log_event(evt)
+                
+                # Notify UI via queue
+                msg = f"SUGGESTION: ✅ {category} Saved! "
+                if dispo_id:
+                    msg += f"(ID: {dispo_id})"
+                else: 
+                    msg += "(No ID linked)"
+                self.msg_queue.put(msg)
+                
+            except Exception as e:
+                self.msg_queue.put(f"SUGGESTION: ❌ Error: {str(e)[:20]}")
+
+        Thread(target=_bg_register, daemon=True).start()
+
+    def open_bulk_import_dialog(self):
+        """Open a dialog for bulk transfer import."""
+        dialog = tk.Toplevel(self.root)
+        dialog.title("Bulk Transfer Import")
+        dialog.geometry("500x400")
+        dialog.configure(bg="#222")
+        dialog.attributes("-topmost", True)
+        
+        tk.Label(dialog, text="Paste your transfer log:", font=("Arial", 12), fg="white", bg="#222").pack(pady=10)
+        tk.Label(dialog, text="Format: DD/MM/YYYY (first line), then ID #TypeSPA/ENG", font=("Arial", 9), fg="#888", bg="#222").pack()
+        
+        text_area = tk.Text(dialog, height=15, width=55, bg="#333", fg="white", insertbackground="white")
+        text_area.pack(padx=10, pady=10)
+        
+        def process_bulk():
+            content = text_area.get("1.0", tk.END).strip()
+            if not content:
+                self.msg_queue.put("SUGGESTION: ❌ No data to process")
+                dialog.destroy()
+                return
+            
+            Thread(target=lambda: self._process_bulk_import(content, dialog), daemon=True).start()
+        
+        btn_frame = tk.Frame(dialog, bg="#222")
+        btn_frame.pack(pady=10)
+        
+        tk.Button(btn_frame, text="Process", command=process_bulk, bg="#28a745", fg="white", width=12).pack(side=tk.LEFT, padx=5)
+        tk.Button(btn_frame, text="Cancel", command=dialog.destroy, bg="#dc3545", fg="white", width=12).pack(side=tk.LEFT, padx=5)
+
+    def _process_bulk_import(self, content, dialog):
+        """Process bulk import in background."""
+        try:
+            sys.path.append(os.path.abspath(os.curdir))
+            from src.ai.transfer_outcome import TransferOutcomeModule
+            import re
+            import datetime
+            
+            lines = content.split('\n')
+            date_str = lines[0].strip()
+            
+            # Parse date
+            try:
+                datetime.datetime.strptime(date_str, "%d/%m/%Y")
+            except ValueError:
+                self.msg_queue.put("SUGGESTION: ❌ Invalid date format")
+                self.root.after(100, dialog.destroy)
+                return
+            
+            tom = TransferOutcomeModule()
+            count = 0
+            
+            for line in lines[1:]:
+                line = line.strip()
+                if not line: continue
+                
+                match = re.search(r'(\d+)\s*#?\d*(SPA|ENG)', line, re.IGNORECASE)
+                if match:
+                    dispo_id = match.group(1)
+                    type_code = match.group(2).upper()
+                    category = "SPXFER" if "SPA" in type_code else "XFER"
+                    
+                    meta = {
+                        "disposition_call_id": dispo_id,
+                        "source": "bulk_import_overlay",
+                        "log_date": date_str
+                    }
+                    tom.register_transfer(category, metadata=meta)
+                    count += 1
+            
+            self.msg_queue.put(f"SUGGESTION: ✅ Imported {count} transfers!")
+            self.root.after(100, dialog.destroy)
+            
+        except Exception as e:
+            self.msg_queue.put(f"SUGGESTION: ❌ Error: {str(e)[:30]}")
+            self.root.after(100, dialog.destroy)
+
     def create_widgets(self):
         # Container
         self.main_frame = tk.Frame(self.root, bg=BG_COLOR)
@@ -84,10 +228,20 @@ class SubtitleOverlay:
         self.separator = tk.Frame(self.main_frame, bg="#333", height=2)
         self.separator.pack(fill=tk.X, pady=5)
 
-        # 2. BOTTOM: AI Rebuttal
+        # 3. FOOTER: Hotkey Hints (Persistent)
+        self.footer_label = tk.Label(
+            self.main_frame,
+            text="Ctrl+S: SPXFER | Ctrl+E: XFER | Ctrl+B: Bulk Import",
+            font=("Arial", 10),
+            fg="#777777",
+            bg=BG_COLOR
+        )
+        self.footer_label.pack(side=tk.BOTTOM, fill=tk.X, pady=(5, 0))
+
+        # 2. BOTTOM: AI Rebuttal (Dynamic)
         self.ai_label = tk.Label(
             self.main_frame, 
-            text="", 
+            text="", # Clean start
             font=FONT_AI, 
             fg=TEXT_AI_COLOR, 
             bg=BG_COLOR,
@@ -174,9 +328,10 @@ class SubtitleOverlay:
                  self.client_label.config(text="")
         
         # Limpiar AI (dura un poco más, por ejemplo +5s extra)
+        # Mostrar ayuda si está vacío
         if now - self.last_ai_update > ((CLEANUP_MS + 5000) / 1000.0):
-            if self.ai_label.cget("text") != "":
-                 self.ai_label.config(text="")
+            if self.ai_label.cget("text") != "Ctrl+S: SPXFER | Ctrl+E: XFER":
+                 self.ai_label.config(text="Ctrl+S: SPXFER | Ctrl+E: XFER")
         
         if self.running:
             self.root.after(1000, self.cleanup_check)

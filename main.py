@@ -17,6 +17,7 @@ def main():
     dashboard_script = os.path.join(base_dir, "dashboard.py")
     overlay_script = os.path.join(base_dir, "overlay_captions.py")
     mock_vicidial_script = os.path.join(base_dir, "mock_vicidial.py")
+    dispo_monitor_script = os.path.join(base_dir, "src", "oam", "disposition_monitor.py")
 
     print("[Main] Iniciando aplicación...")
     print("[Main] Presiona Ctrl+C en esta ventana para cerrar todo.")
@@ -26,6 +27,7 @@ def main():
     audio_process = None
     overlay_process = None
     mock_process = None
+    dispo_process = None
 
     try:
         # 3. Cargar Configuración (PRIORIDAD 1)
@@ -40,7 +42,7 @@ def main():
         
         # A) Dashboard (Analítica)
         print("[Main] Lanzando Dashboard...", file=sys.stderr)
-        dashboard_proc = subprocess.Popen(
+        dashboard_process = subprocess.Popen(
             [sys.executable, "-m", "streamlit", "run", dashboard_script],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.PIPE
@@ -50,13 +52,25 @@ def main():
         if mode == "test":
             print("[Main] Lanzando Simulador Vicidial (TEST MODE)...", file=sys.stderr)
             mock_cmd = [sys.executable, mock_vicidial_script]
-            mock_proc = subprocess.Popen(mock_cmd, cwd=base_dir) 
+            mock_process = subprocess.Popen(mock_cmd, cwd=base_dir) 
             time.sleep(2) 
+            
+        # E) Disposition Monitor (v12.5 - Auto Capture)
+        if mode in ["operation", "test"]:
+            print("[Main] Lanzando Monitor de Disposiciones...", file=sys.stderr)
+            try:
+                dispo_process = subprocess.Popen(
+                    [sys.executable, dispo_monitor_script],
+                    stdout=sys.stdout, # Log to console
+                    stderr=sys.stderr
+                )
+            except Exception as e:
+                print(f"[Main] Error iniciando monitor: {e}", file=sys.stderr)
 
         # C) Audio (Backend)
         # PIPE stdout para capturar transcripciones en el Overlay
         # v18: Send startup_mode/config to stream if needed, but config.json handles it
-        stream_proc = subprocess.Popen(
+        audio_process = subprocess.Popen(
             [sys.executable, stream_script],
             stdout=subprocess.PIPE,
             stderr=sys.stderr, # Mantener stderr visible para logs
@@ -65,19 +79,19 @@ def main():
         )
 
         # D) Overlay (Frontend)
-        overlay_proc = subprocess.Popen(
+        overlay_process = subprocess.Popen(
             [sys.executable, overlay_script],
-            stdin=stream_proc.stdout,  # PIPE CONECTADO
+            stdin=audio_process.stdout,  # PIPE CONECTADO
             stdout=sys.stdout,
             stderr=sys.stderr,
             text=True
         )
         
         # Cerrar el lado del padre del pipe para permitir SIGPIPE si overlay muere
-        stream_proc.stdout.close() 
+        audio_process.stdout.close() 
 
         # Esperar
-        stream_proc.wait()
+        audio_process.wait()
         
         # --- PAUSE FOR REVIEW ---
         print("\n" + "="*60)
@@ -105,6 +119,9 @@ def main():
             
         if mock_process is not None and mock_process.poll() is None:
             mock_process.terminate()
+            
+        if dispo_process is not None and dispo_process.poll() is None:
+            dispo_process.terminate()
             
         print("[Main] Todo cerrado. Hasta luego.")
 

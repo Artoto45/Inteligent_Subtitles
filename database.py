@@ -110,6 +110,15 @@ def init_db():
         except sqlite3.OperationalError:
             pass
 
+        # Migración v12.5: Historial Completo de Disposiciones
+        c.execute('''
+            CREATE TABLE IF NOT EXISTS disposition_history (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                disposition_call_id TEXT,
+                timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+            )
+        ''')
+
         conn.commit()
         conn.close()
         # print("[DB] Base de datos inicializada correctamente.", file=sys.stderr)
