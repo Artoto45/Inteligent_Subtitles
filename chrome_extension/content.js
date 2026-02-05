@@ -226,10 +226,34 @@
             state: state,
             agent_user: agentUser,
             campaign: campaign,
-            call_id: findValueInFrames(['#vendor_lead_code', 'input[name="vendor_lead_code"]']) || `Gen-${Date.now()}`, // Fallback
-            phone: phone,
-            lead_id: leadId,
-            customer_name: name,
+            call_id: (function () {
+                // 1. Try to exact match the Header ID (User Priority)
+                // "DISPOSITION CALL : 3055288101"
+                const headerMatch = allText.match(/DISPOSITION\s*CALL\s*[:\s]*(\d+)/i);
+                if (headerMatch && headerMatch[1]) return headerMatch[1];
+
+                // 2. Try standard hidden fields
+                const fieldId = findValueInFrames(['#vendor_lead_code', 'input[name="vendor_lead_code"]']);
+                if (fieldId) return fieldId;
+
+                // 3. ROBUST FIX: Check URL parameters (e.g. dialed_number)
+                // Matches the user's "missing" ID usually
+                try {
+                    const urlObj = new URL(window.location.href);
+                    const dialedParams = ['dialed_number', 'phone_number', 'phone'];
+                    for (let p of dialedParams) {
+                        const val = urlObj.searchParams.get(p);
+                        if (val && /^\d+$/.test(val) && val.length > 5) return val;
+                    }
+                } catch (e) { }
+
+                // 4. Stable Fallback: Use Lead ID if available (Don't use random Gen- spam)
+                if (leadId) return `Lead-${leadId}`;
+
+                // 5. Last Resort (Session Stable)
+                if (!window.sessionCallId) window.sessionCallId = `Gen-${Date.now()}`;
+                return window.sessionCallId;
+            })(),
             disposition: null, // Will be filled by dispo listener
             url: window.location.href
         };
@@ -403,9 +427,21 @@
                 // Get full context for database
                 const ctx = extractContext();
 
+                // ROBUST FIX: Last second check for Call ID from text
+                // Sometimes ID loads milliseconds after page load, so re-scan text now.
+                let currentCtx = extractContext();
+
+                // If context found a real ID (digits) and lastCallId was generic, swap it
+                if (currentCtx.call_id && /^\d+$/.test(currentCtx.call_id)) {
+                    if (!lastCallId || lastCallId.startsWith("Gen-")) {
+                        lastCallId = currentCtx.call_id;
+                        log(`🔄 Updated Call ID at click time: ${lastCallId}`);
+                    }
+                }
+
                 sendEvent("DISPO_SUBMITTED", {
                     disposition: lastDisposition,
-                    call_id: lastCallId || ctx.call_id,
+                    call_id: lastCallId || currentCtx.call_id,
                     lead_id: ctx.lead_id,
                     phone: ctx.phone,
                     campaign: ctx.campaign,
@@ -536,18 +572,15 @@
         return structure;
     }
 
-    sendEvent("DEBUG_DOM_DUMP", fullDump);
-    alert("DOM Structure Sent to Gateway! Please check the console/logs.");
-}
-    });
 
-function createDebugButton() {
-    if (document.getElementById('oam-debug-btn')) return;
 
-    const btn = document.createElement('button');
-    btn.id = 'oam-debug-btn';
-    btn.innerHTML = "🕵️ EXTRAER DATOS (DEBUG)";
-    btn.style.cssText = `
+    function createDebugButton() {
+        if (document.getElementById('oam-debug-btn')) return;
+
+        const btn = document.createElement('button');
+        btn.id = 'oam-debug-btn';
+        btn.innerHTML = "🕵️ EXTRAER DATOS (DEBUG)";
+        btn.style.cssText = `
             position: fixed;
             bottom: 50px;
             right: 10px;
@@ -561,36 +594,36 @@ function createDebugButton() {
             cursor: pointer;
             box-shadow: 0 2px 5px rgba(0,0,0,0.3);
         `;
-    btn.onclick = function () {
-        btn.innerHTML = "⏳ ESCANEANDO...";
-        const fullDump = scanDOM(window);
-        sendEvent("DEBUG_DOM_DUMP", fullDump);
-        setTimeout(() => {
-            btn.innerHTML = "✅ ENVIADO";
-            setTimeout(() => btn.innerHTML = "🕵️ EXTRAER DATOS (DEBUG)", 2000);
-        }, 500);
-    };
-    document.body.appendChild(btn);
-}
+        btn.onclick = function () {
+            btn.innerHTML = "⏳ ESCANEANDO...";
+            const fullDump = scanDOM(window);
+            sendEvent("DEBUG_DOM_DUMP", fullDump);
+            setTimeout(() => {
+                btn.innerHTML = "✅ ENVIADO";
+                setTimeout(() => btn.innerHTML = "🕵️ EXTRAER DATOS (DEBUG)", 2000);
+            }, 500);
+        };
+        document.body.appendChild(btn);
+    }
 
-// ========== INITIALIZATION ==========
+    // ========== INITIALIZATION ==========
 
-function init() {
-    log("🚀 VICIdial Intelligence Bridge loaded");
+    function init() {
+        log("🚀 VICIdial Intelligence Bridge loaded");
 
-    createDebugButton(); // Inject button
+        createDebugButton(); // Inject button
 
-    // Initial context extraction
-    const ctx = extractContext();
-    lastState = ctx.state;
-    lastCallId = ctx.call_id;
+        // Initial context extraction
+        const ctx = extractContext();
+        lastState = ctx.state;
+        lastCallId = ctx.call_id;
 
-    // DEBUG: Visual indicator that extension is running
-    if (DEBUG) {
-        const indicator = document.createElement('div');
-        indicator.id = 'oam-debug-indicator';
-        indicator.innerHTML = `🔌 OAM Bridge: <b>${ctx.state}</b>`;
-        indicator.style.cssText = `
+        // DEBUG: Visual indicator that extension is running
+        if (DEBUG) {
+            const indicator = document.createElement('div');
+            indicator.id = 'oam-debug-indicator';
+            indicator.innerHTML = `🔌 OAM Bridge: <b>${ctx.state}</b>`;
+            indicator.style.cssText = `
                 position: fixed;
                 bottom: 10px;
                 right: 10px;
@@ -603,45 +636,45 @@ function init() {
                 z-index: 999999;
                 cursor: pointer;
             `;
-        indicator.onclick = () => indicator.remove();
-        document.body.appendChild(indicator);
+            indicator.onclick = () => indicator.remove();
+            document.body.appendChild(indicator);
 
-        // Update indicator periodically
-        setInterval(() => {
-            const ind = document.getElementById('oam-debug-indicator');
-            if (ind) {
-                const currentCtx = extractContext();
-                ind.innerHTML = `🔌 OAM: <b>${currentCtx.state}</b> | 📡 ${connectionStatus}`;
-            }
-        }, 1000);
+            // Update indicator periodically
+            setInterval(() => {
+                const ind = document.getElementById('oam-debug-indicator');
+                if (ind) {
+                    const currentCtx = extractContext();
+                    ind.innerHTML = `🔌 OAM: <b>${currentCtx.state}</b> | 📡 ${connectionStatus}`;
+                }
+            }, 1000);
+        }
+
+        // Start polling
+        setInterval(pollState, POLL_INTERVAL);
+
+        // Setup listeners
+        setupDispositionListener();
+        setupFormListener();
+        setupKeyboardShortcuts();
+
+        // Notify popup that content script is active
+        chrome.runtime.sendMessage({
+            type: "CONTENT_SCRIPT_READY",
+            url: window.location.href
+        });
+
+        // Initial status
+        sendEvent("BRIDGE_INIT", {
+            url: window.location.href,
+            initial_state: ctx.state
+        });
     }
 
-    // Start polling
-    setInterval(pollState, POLL_INTERVAL);
+    // Wait for DOM to be ready
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+    } else {
+        init();
+    }
 
-    // Setup listeners
-    setupDispositionListener();
-    setupFormListener();
-    setupKeyboardShortcuts();
-
-    // Notify popup that content script is active
-    chrome.runtime.sendMessage({
-        type: "CONTENT_SCRIPT_READY",
-        url: window.location.href
-    });
-
-    // Initial status
-    sendEvent("BRIDGE_INIT", {
-        url: window.location.href,
-        initial_state: ctx.state
-    });
-}
-
-// Wait for DOM to be ready
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-} else {
-    init();
-}
-
-}) ();
+})();

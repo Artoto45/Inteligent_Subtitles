@@ -48,6 +48,7 @@ from session_manager import SessionManager
 import monitor
 from voicemeeter_controller import VoicemeeterController
 from src.adapters.deepgram_ws import DeepgramWSClient, DeepgramConfig
+from src.adapters.streaming_cascade_adapter import CascadeStreamingClient, CascadeConfig # Adapter added
 from src.adapters.audio_capture import SoundDeviceCapture, AudioCaptureConfig
 
 class AppRuntime:
@@ -174,20 +175,22 @@ class AppRuntime:
             suggestion = None
             suggestion_id = None
             ai_result = None
-            local_sentiment = sentiment  # Default to Deepgram's value, overwritten for client
+            # local_sentiment = sentiment  # Default to Deepgram's value, overwritten for client
 
+            # v12.1: Local Sentiment Analysis (Applied to ALL speakers now, replacing Deepgram)
+            sentiment_result = self.local_sentiment.analyze(text)
+            local_sentiment = sentiment_result["label"]
+            
             if spec.label == "agent":
                 # Phase 18: Feed Agent speech to context
                 self.rebuttal_engine.add_context("agent", text)
+                log_stderr(f"[Sentiment] Agent: {local_sentiment} (Score: {sentiment_result['score']:.2f})")
             
             if spec.label == "client":
                 # Phase 18: Feed Client speech to context logic
                 self.rebuttal_engine.add_context("client", text)
-
-                # v12.1: Local Sentiment Analysis
-                sentiment_result = self.local_sentiment.analyze(text)
-                local_sentiment = sentiment_result["label"]
-                log_stderr(f"[Sentiment] Local: {local_sentiment} (Score: {sentiment_result['score']:.2f})")
+                
+                log_stderr(f"[Sentiment] Client: {local_sentiment} (Score: {sentiment_result['score']:.2f})")
 
                 # PROTOCOL: Split View Overlay
                 caption_stdout(f"TRANSCRIPT: {text}") 
@@ -209,7 +212,7 @@ class AppRuntime:
             # Guardado en DB (Contexto/Estadísticas - SIEMPRE)
             # v11 OAM Upgrade: Passing full metadata
             # v12.1 FIX: Use local_sentiment for client (Deepgram returns "unknown")
-            final_sentiment = local_sentiment if spec.label == "client" else sentiment
+            final_sentiment = local_sentiment # Always use local now
             # 3. Save to DB (SessionManager)
             prediction_event = self.session.save_transcription(
                 text,
@@ -234,7 +237,11 @@ class AppRuntime:
             self.profit_engine.log_cost(audio_seconds=estimated_seconds)
 
         # Iniciamos el cliente pero la URL puede necesitar ajuste dinámico
-        dg = DeepgramWSClient(self.dg_cfg, label=spec.label, on_transcript=on_transcript, log=log_stderr)
+        # dg = DeepgramWSClient(self.dg_cfg, label=spec.label, on_transcript=on_transcript, log=log_stderr)
+        
+        # Using Cascade Adapter for Cost Optimization
+        cascade_cfg = CascadeConfig(api_key=self.dg_cfg.api_key, url=self.dg_cfg.url)
+        dg = CascadeStreamingClient(cascade_cfg, label=spec.label, on_transcript=on_transcript, log=log_stderr)
 
         while not self.stop_event.is_set():
             # Espera pasiva hasta que haya llamada

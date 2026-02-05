@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     openai_api_key: Optional[SecretStr] = Field(None, description="OpenAI API Key for semantic layer")
     
     # External Services
-    deepgram_url: str = "wss://api.deepgram.com/v1/listen?model=nova-2&language=en&encoding=linear16&sentiment=true"
+    deepgram_url: str = "wss://api.deepgram.com/v1/listen?model=nova-2&language=es&encoding=linear16"
     vicidial_url: str = Field("https://vicidial.example.com", description="VICIdial Server URL")
     
     # UI

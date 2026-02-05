@@ -15,6 +15,7 @@ REQUIRED = [
     ('pandas', 'pandas'),
     ('pydantic_settings', 'pydantic-settings'),
     ('prometheus_client', 'prometheus_client'),
+    ('whisper', 'openai-whisper'),
     # Tkinter es nativo de Python
 ]
 

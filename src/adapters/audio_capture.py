@@ -59,8 +59,11 @@ class SoundDeviceCapture:
             return self.cfg.fallback_samplerate
         try:
             info = sd.query_devices(self.device_index, "input")
-            sr = int(info.get("default_samplerate") or self.cfg.fallback_samplerate)
-            return sr
+            # Force 16000Hz for ML compatibility (Whisper/Deepgram prefer this)
+            # PortAudio/SoundDevice usually handles resampling if device is 48k
+            return 16000
+            # sr = int(info.get("default_samplerate") or self.cfg.fallback_samplerate)
+            # return sr
         except Exception:
             return self.cfg.fallback_samplerate
 

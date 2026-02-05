@@ -7,7 +7,7 @@
         1920,
         1080
     ],
-    "mode": "test",
+    "mode": "operation",
     "deepgram_url": "wss://api.deepgram.com/v1/listen?model=nova-2&language=en&encoding=linear16&sentiment=true",
     "enable_call_predictor": false,
     "voicemeeter": {
