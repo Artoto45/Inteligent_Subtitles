@@ -13,6 +13,8 @@ REQUIRED = [
     ('win32com', 'pywin32'),
     ('streamlit', 'streamlit'),
     ('pandas', 'pandas'),
+    ('pydantic_settings', 'pydantic-settings'),
+    ('prometheus_client', 'prometheus_client'),
     # Tkinter es nativo de Python
 ]
 

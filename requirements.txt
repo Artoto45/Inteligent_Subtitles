@@ -7,3 +7,5 @@ streamlit
 pandas
 voicemeeter-api
 pywin32
+pydantic-settings
+prometheus_client

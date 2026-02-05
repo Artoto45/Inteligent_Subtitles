@@ -137,11 +137,19 @@ class DeepgramWSClient:
             transcript = (alt0.get("transcript") or "").strip()
             confidence = float(alt0.get("confidence") or 0.0)
             
-            # Sentiment extraction (generic fallback)
-            sentiment = alt0.get("sentiment") # sometimes simple string
-            if not sentiment:
-                # Check for average_sentiment in segments or top level
-                sentiment = data.get("sentiment", "unknown")
+            # Sentiment extraction (Deepgram API with sentiment=true)
+            sentiment = "unknown"
+            
+            # Option 1: Sentiments object (when sentiment=true is enabled)
+            sentiments = data.get("sentiments")
+            if sentiments and isinstance(sentiments, dict):
+                avg = sentiments.get("average")
+                if avg and isinstance(avg, dict):
+                    sentiment = avg.get("sentiment", "unknown")
+            
+            # Option 2: Direct on alternative (fallback)
+            if sentiment == "unknown":
+                sentiment = alt0.get("sentiment", "unknown")
 
             if transcript:
                 self.on_transcript(transcript, confidence, sentiment)

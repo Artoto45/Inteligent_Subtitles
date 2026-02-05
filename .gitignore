@@ -6,3 +6,10 @@ __pycache__/
 .idea/
 .vscode/
 *.log
+
+# Testing & Coverage
+.pytest_cache/
+htmlcov/
+.coverage
+intel_subs_test.db
+.env.txt

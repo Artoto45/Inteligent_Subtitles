@@ -8,6 +8,7 @@ from .implicit_classifier import ImplicitClassifier
 from .semantic_engine import SemanticEngine
 # v6 Stats Layer
 from . import stats_db
+from src.utils.logging_config import setup_logging
 
 import unicodedata
 
@@ -16,10 +17,17 @@ def normalize_text(text):
 
 class RebuttalEngine:
     def __init__(self, rules_path=None):
+        self.logger = setup_logging("RebuttalEngine")
         if not rules_path:
             base_dir = os.path.dirname(os.path.abspath(__file__))
             rules_path = os.path.join(base_dir, "live_rebuttal_rules.json")
         
+        self.rules_path = rules_path
+        try:
+            self.last_rules_mtime = os.path.getmtime(self.rules_path)
+        except Exception:
+            self.last_rules_mtime = 0
+            
         self.rules = self._load_rules(rules_path)
         self.implicit_clf = ImplicitClassifier()
         self.semantic = SemanticEngine()
@@ -39,14 +47,14 @@ class RebuttalEngine:
             with open(path, "r", encoding="utf-8") as f:
                 return json.load(f)
         except Exception as e:
-            print(f"[AI] Error cargando reglas de rebuttal: {e}", file=sys.stderr)
+            self.logger.error(f"Error cargando reglas de rebuttal: {e}")
             return []
 
     def reset_context(self):
         """Phase 18: Clears memory for a new call."""
         self.context_buffer = []
         self.triggered_rules = set()
-        print("[AI] Contexto reiniciado (Nueva Llamada)", file=sys.stderr)
+        self.logger.info("Contexto reiniciado (Nueva Llamada)")
 
     def add_context(self, role: str, text: str):
         """Phase 18: Feeds conversation history."""
@@ -60,7 +68,7 @@ class RebuttalEngine:
         
         # Phase 18: Deduplication (Suppress if already used)
         if rule_id in self.triggered_rules:
-            print(f"[AI] Supressed duplicate rule: {rule_id}", file=sys.stderr)
+            self.logger.info(f"Supressed duplicate rule: {rule_id}")
             return None
 
         # Find rule mapping
@@ -78,6 +86,9 @@ class RebuttalEngine:
             # Mark as used
             self.triggered_rules.add(rule_id)
             
+            from src.utils.metrics import REBUTTALS_TRIGGERED
+            REBUTTALS_TRIGGERED.labels(category=rule["category"], source=source).inc()
+
             return {
                 "id": selected["id"],
                 "suggestion": selected["text"],
@@ -144,7 +155,7 @@ class RebuttalEngine:
                 
             current_mtime = os.path.getmtime(self.rules_path)
             if current_mtime > self.last_rules_mtime:
-                print(f"[System] Hot-Reload: Detectado cambio en reglas. Recargando...", file=sys.stderr)
+                self.logger.info("Hot-Reload: Detectado cambio en reglas. Recargando...")
                 self.rules = self._load_rules(self.rules_path)
                 
                 # Rebuild Semantic Candidates
@@ -154,6 +165,6 @@ class RebuttalEngine:
                         self.semantic_candidates[rule["id"]] = rule["semantic_anchor"]
                 
                 self.last_rules_mtime = current_mtime
-                print(f"[System] Hot-Reload: Reglas actualizadas ({len(self.rules)} reglas).", file=sys.stderr)
+                self.logger.info(f"Hot-Reload: Reglas actualizadas ({len(self.rules)} reglas).")
         except Exception as e:
-            print(f"[System] Hot-Reload Error: {e}", file=sys.stderr)
+            self.logger.error(f"Hot-Reload Error: {e}")

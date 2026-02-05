@@ -9,19 +9,11 @@ import sys
 from dataclasses import dataclass
 from typing import Callable, Optional
 
-try:
-    from dotenv import load_dotenv
-except ImportError:
-    # 1.2 OAM Resilience: Soft fail if dotenv missing
-    def load_dotenv(): pass
+from src.config.settings import settings
 
-import monitor
-from session_manager import SessionManager
-from voicemeeter_controller import VoicemeeterController
+from src.utils.logging_config import setup_logging
 
-from src.adapters.audio_capture import AudioCaptureConfig, SoundDeviceCapture
-from src.adapters.deepgram_ws import DeepgramConfig, DeepgramWSClient
-
+logger = setup_logging("Runtime")
 
 def load_config() -> dict:
     try:
@@ -32,7 +24,7 @@ def load_config() -> dict:
 
 
 def log_stderr(msg: str) -> None:
-    print(msg, file=sys.stderr, flush=True)
+    logger.info(msg)
 
 
 def caption_stdout(msg: str) -> None:
@@ -51,14 +43,18 @@ from src.ai.rebuttal_engine import RebuttalEngine
 from src.ai.sentiment import LocalSentiment
 from src.ai.economics import NetProfitEngine
 
+# Missing Imports
+from session_manager import SessionManager
+import monitor
+from voicemeeter_controller import VoicemeeterController
+from src.adapters.deepgram_ws import DeepgramWSClient, DeepgramConfig
+from src.adapters.audio_capture import SoundDeviceCapture, AudioCaptureConfig
+
 class AppRuntime:
     def __init__(self, config: dict):
-        # 1. Load Environment Variables FIRST
-        load_dotenv()
-        
-        # 1.1 Configurar DB Mode (CRITICAL FIX)
+        # 1. Configurar DB Mode
         import database
-        mode = config.get("mode", "operation")
+        mode = config.get("mode", settings.mode) # Default from settings if not in config
         database.set_db_mode(mode)
         
         self.config = config
@@ -72,20 +68,24 @@ class AppRuntime:
         # v12.2: Cost Tracking Engine
         self.profit_engine = NetProfitEngine()
         
-
         # Voicemeeter controller (opcional)
-        self.vm_ctrl = VoicemeeterController(config)
+        self.vm_ctrl = VoicemeeterController(config) # TODO: Migrate VM control to use settings potentially
 
         # Deepgram
-        api_key = os.getenv("DEEPGRAM_API_KEY")
+        # PRIORITY: Settings (Env Var) > Config.json
+        api_key = settings.deepgram_api_key.get_secret_value()
+        
+        # Fallback to config.json if Env Var is placeholder (during migration/dev)
+        if api_key == "DEEPGRAM_API_KEY" or not api_key:
+             log_stderr("[WARN] Using config.json for API Key (Testing Mode)")
+             api_key = config.get("deepgram_api_key")
+
         if not api_key:
-            raise RuntimeError("Falta DEEPGRAM_API_KEY en entorno (.env o variables del sistema).")
+            raise RuntimeError("Falta DEEPGRAM_API_KEY en entorno (.env) o config.json.")
 
         # Configuración STT (Contrato fijo o desde config)
-        deepgram_url = config.get(
-            "deepgram_url",
-            "wss://api.deepgram.com/v1/listen?model=nova-2&language=en&encoding=linear16"
-        )
+        deepgram_url = config.get("deepgram_url", settings.deepgram_url)
+            
         self.dg_cfg = DeepgramConfig(api_key=api_key, url=deepgram_url)
 
         vm_cfg = (config or {}).get("voicemeeter", {})
@@ -174,6 +174,7 @@ class AppRuntime:
             suggestion = None
             suggestion_id = None
             ai_result = None
+            local_sentiment = sentiment  # Default to Deepgram's value, overwritten for client
 
             if spec.label == "agent":
                 # Phase 18: Feed Agent speech to context
@@ -207,17 +208,24 @@ class AppRuntime:
             
             # Guardado en DB (Contexto/Estadísticas - SIEMPRE)
             # v11 OAM Upgrade: Passing full metadata
-            self.session.save_transcription(
-                text, 
-                confidence=confidence, 
+            # v12.1 FIX: Use local_sentiment for client (Deepgram returns "unknown")
+            final_sentiment = local_sentiment if spec.label == "client" else sentiment
+            # 3. Save to DB (SessionManager)
+            prediction_event = self.session.save_transcription(
+                text,
+                confidence=confidence,
                 speaker=spec.label,
-                sentiment=sentiment,
+                sentiment=final_sentiment,
                 suggestion=suggestion,
                 suggestion_id=suggestion_id,
                 category=ai_result.get("category") if ai_result else None,
                 source=ai_result.get("source") if ai_result else None,
                 matched_pattern=ai_result.get("matched_pattern") if ai_result else None
             )
+            
+            # Broadcase Prediction to Overlay if available
+            if prediction_event:
+                caption_stdout(json.dumps(prediction_event))
             
             # v12.2: Real-time Cost Tracking
             # Estimate audio duration from word count (~150 words/min = 2.5 words/sec)

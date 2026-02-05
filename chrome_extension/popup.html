@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VICIdial Bridge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            width: 350px;
+            min-height: 400px;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e8e8e8;
+            padding: 16px;
+        }
+        
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .header img {
+            width: 32px;
+            height: 32px;
+        }
+        
+        .header h1 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .status-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        .status-dot.connected { background: #4CAF50; }
+        .status-dot.disconnected { background: #F44336; }
+        .status-dot.error { background: #FF9800; }
+        .status-dot.unknown { background: #9E9E9E; }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .metric {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #4FC3F7;
+        }
+        
+        .metric-label {
+            font-size: 11px;
+            color: #888;
+            margin-top: 4px;
+        }
+        
+        .current-state {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        
+        .state-label {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 4px;
+        }
+        
+        .state-value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .state-value.LIVE_CALL { color: #4CAF50; }
+        .state-value.DISPOSITION { color: #FF9800; }
+        .state-value.PAUSED { color: #9E9E9E; }
+        .state-value.READY { color: #2196F3; }
+        .state-value.RINGING { color: #FFEB3B; }
+        .state-value.DEAD_CALL { color: #F44336; }
+        
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #888;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .logs-container {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 8px;
+            max-height: 150px;
+            overflow-y: auto;
+            font-family: 'Consolas', monospace;
+            font-size: 11px;
+        }
+        
+        .log-entry {
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+        
+        .log-time {
+            color: #666;
+            margin-right: 8px;
+        }
+        
+        .log-entry.error { color: #F44336; }
+        .log-entry.info { color: #4FC3F7; }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 16px;
+        }
+        
+        .quick-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 10px 8px;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+        
+        .quick-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .quick-btn:active {
+            transform: translateY(0);
+        }
+        
+        .quick-btn.xfer { background: linear-gradient(135deg, #2196F3 0%, #1565C0 100%); }
+        .quick-btn.spxfer { background: linear-gradient(135deg, #FF9800 0%, #EF6C00 100%); }
+        .quick-btn.sale { background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%); }
+        
+        .shortcuts-hint {
+            margin-top: 12px;
+            font-size: 10px;
+            color: #666;
+            text-align: center;
+        }
+        
+        .shortcut-key {
+            background: #333;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        
+        .call-info {
+            margin-top: 8px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .call-info span {
+            color: #4FC3F7;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="icons/icon48.png" alt="OAM">
+        <h1>VICIdial Intelligence Bridge</h1>
+    </div>
+    
+    <div class="status-card">
+        <div class="status-header">
+            <div class="status-indicator">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">Checking...</span>
+            </div>
+            <span id="lastEventBadge" style="font-size: 11px; color: #888;"></span>
+        </div>
+        
+        <div class="current-state">
+            <div class="state-label">Current State</div>
+            <div class="state-value" id="currentState">UNKNOWN</div>
+            <div class="call-info" id="callInfo"></div>
+        </div>
+    </div>
+    
+    <div class="metrics-grid">
+        <div class="metric">
+            <div class="metric-value" id="eventsToday">0</div>
+            <div class="metric-label">Events Today</div>
+        </div>
+        <div class="metric">
+            <div class="metric-value" id="callsTracked">0</div>
+            <div class="metric-label">Calls Tracked</div>
+        </div>
+    </div>
+    
+    <div class="section-title">Quick Actions</div>
+    <div class="quick-actions">
+        <button class="quick-btn xfer" id="btnXfer">📞 XFER</button>
+        <button class="quick-btn spxfer" id="btnSpxfer">🇪🇸 SPXFER</button>
+        <button class="quick-btn sale" id="btnSale">💰 SALE</button>
+    </div>
+    
+    <div class="shortcuts-hint">
+        <span class="shortcut-key">Ctrl+Shift+X</span> XFER &nbsp;
+        <span class="shortcut-key">Ctrl+Shift+E</span> SPXFER &nbsp;
+        <span class="shortcut-key">Ctrl+Shift+S</span> SALE
+    </div>
+    
+    <div style="margin-top: 16px;">
+        <div class="section-title">Recent Activity</div>
+        <div class="logs-container" id="logsContainer">
+            <div class="log-entry" style="color: #666;">Waiting for events...</div>
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

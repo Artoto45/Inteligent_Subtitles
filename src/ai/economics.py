@@ -7,7 +7,8 @@ import sys
 import database
 
 # Cost Constants
-COST_DEEPGRAM_PER_MIN = 0.0086 # $0.0043 x 2 streams (approx)
+COST_DEEPGRAM_PER_MIN = 0.0086      # $0.0043 x 2 streams (approx)
+COST_DEEPGRAM_SENTIMENT = 0.0010    # $0.0005/min x 2 streams (sentiment feature)
 COST_EMBEDDING_PER_1K = 0.00002
 
 # Revenue Constants
@@ -98,12 +99,16 @@ class NetProfitEngine:
         conn.commit()
         conn.close()
 
-    def log_cost(self, audio_seconds=0, tokens=0):
-        """Log operational costs."""
+    def log_cost(self, audio_seconds=0, tokens=0, sentiment_enabled=True):
+        """Log operational costs. sentiment_enabled adds Deepgram sentiment feature cost."""
         if audio_seconds <= 0 and tokens <= 0: return
         
         today = self._get_today_str()
+        # Base transcription cost
         cost_a = (audio_seconds / 60.0) * COST_DEEPGRAM_PER_MIN
+        # Add sentiment feature cost if enabled
+        if sentiment_enabled:
+            cost_a += (audio_seconds / 60.0) * COST_DEEPGRAM_SENTIMENT
         cost_t = (tokens / 1000.0) * COST_EMBEDDING_PER_1K
         
         conn = self._get_conn()

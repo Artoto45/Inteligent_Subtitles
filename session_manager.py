@@ -18,6 +18,20 @@ class SessionManager:
         from src.ai import stats_db # Import lazy to avoid circles
         self.stats_db = stats_db
 
+        # Predictor Init
+        from src.config.settings import settings
+        from src.utils.logging_config import setup_logging
+        self.logger = setup_logging("SessionManager")
+        
+        self.predictor = None
+        try:
+             if settings.enable_call_predictor:
+                from src.predictor.bridge import CallPredictor
+                self.predictor = CallPredictor()
+                self.logger.info("🔮 In-Call Predictor ENABLED.")
+        except Exception as e:
+            self.logger.warning(f"Predictor init failed: {e}")
+
     def start_new_session(self, custom_id=None):
         """Genera un ID único para la llamada y prepara la DB."""
         if self.current_session_id:
@@ -39,15 +53,22 @@ class SessionManager:
         self.last_rebuttal_id = None
         self.last_rebuttal_ts = None
         
+        from src.utils.metrics import ACTIVE_SESSIONS, DB_OPERATIONS
+        
+        ACTIVE_SESSIONS.inc()
         database.create_session(self.current_session_id)
+        DB_OPERATIONS.labels(operation="create_session").inc()
         return self.current_session_id
 
     def end_current_session(self):
         """Finaliza formalmente la sesión actual."""
         if self.current_session_id:
+            from src.utils.metrics import ACTIVE_SESSIONS, DB_OPERATIONS
             database.end_session(self.current_session_id)
+            DB_OPERATIONS.labels(operation="end_session").inc()
             self.current_session_id = None
             self.session_start_time = None
+            ACTIVE_SESSIONS.dec()
 
     def is_active(self):
         """Devuelve True si hay una sesión activa."""
@@ -127,7 +148,7 @@ class SessionManager:
                             
                         # Log feedback if significant
                         if vote != 0 and self.stats_db:
-                            print(f"[Learning] Rebuttal '{self.last_rebuttal_id}' got Vote: {vote} (Sent:{self.last_client_sentiment}->{sentiment}, Phase:{self.last_phase}->{phase})")
+                            self.logger.info(f"[Learning] Rebuttal '{self.last_rebuttal_id}' got Vote: {vote} (Sent:{self.last_client_sentiment}->{sentiment}, Phase:{self.last_phase}->{phase})")
                             self.stats_db.log_feedback(self.current_session_id, self.last_rebuttal_id, 1 if vote > 0 else -1)
                             # Reset to avoid double voting for same rebuttal
                             self.last_rebuttal_id = None 
@@ -142,6 +163,7 @@ class SessionManager:
                 self.last_rebuttal_ts = datetime.datetime.now()
             
             # Enviar a DB
+            from src.utils.metrics import TRANSCRIPTS_PROCESSED, DB_OPERATIONS
             database.insert_transcript(
                 self.current_session_id, 
                 text, 
@@ -155,6 +177,37 @@ class SessionManager:
                 source=source,
                 matched_pattern=matched_pattern
             )
+            DB_OPERATIONS.labels(operation="insert_transcript").inc()
+            TRANSCRIPTS_PROCESSED.inc()
+
+            # --- PREDICTOR HOOK (Phase 3) ---
+            # Trigger prediction at 3rd phrase (approx 15-20s mark)
+            if self.phrase_count == 3 and self.predictor:
+                # Need history. For now, fetch last 5 lines from DB or Memory?
+                # Memory is cheaper. But we don't store full history in memory.
+                # Let's fetch from DB for accuracy (data_prep used DB).
+                try:
+                    # Quick query to get recent text
+                    history_rows = database.get_session_transcripts(self.current_session_id)
+                    # Filter for client? Predictor was trained on "speaker: text" format.
+                    # data_prep.py used: "[speaker]: text"
+                    
+                    full_text = " ".join([f"[{r['speaker']}]: {r['text']}" for r in history_rows])
+                    
+                    prob_transfer = self.predictor.predict_proba(full_text)
+                    
+                    if prob_transfer is not None:
+                        # Return prediction payload
+                        return {
+                            "type": "prediction",
+                            "outcome": "Transfer" if prob_transfer > 0.5 else "No Transfer",
+                            "probability": float(prob_transfer),
+                            "confidence_text": f"{prob_transfer*100:.0f}%"
+                        }
+                except Exception as e:
+                    print(f"⚠️ Predictor Failed: {e}")
+                    
+            return None
 
     def get_summary_stats(self):
         if self.current_session_id:

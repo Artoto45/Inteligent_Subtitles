@@ -17,7 +17,8 @@ def main():
     dashboard_script = os.path.join(base_dir, "dashboard.py")
     overlay_script = os.path.join(base_dir, "overlay_captions.py")
     mock_vicidial_script = os.path.join(base_dir, "mock_vicidial.py")
-    dispo_monitor_script = os.path.join(base_dir, "src", "oam", "disposition_monitor.py")
+    # FIX: Correctly launch Gateway for Chrome Extension (Port 8000)
+    gateway_script = os.path.join(base_dir, "src", "oam", "gateway.py")
 
     print("[Main] Iniciando aplicación...")
     print("[Main] Presiona Ctrl+C en esta ventana para cerrar todo.")
@@ -27,18 +28,41 @@ def main():
     audio_process = None
     overlay_process = None
     mock_process = None
-    dispo_process = None
+    gateway_process = None
 
     try:
         # 3. Cargar Configuración (PRIORIDAD 1)
-        with open("config.json", "r") as f:
-            config = json.load(f)
-            mode = config.get("mode", "operation") # Launcher selection
+        # 3. Cargar Configuración (PRIORIDAD 1)
+        from src.config.settings import settings
+        mode = settings.mode # Launcher overrides config.json/env if properly mapped, currently ENV or config.json backup in Settings class logic if we expand it. 
+        # Actually Settings logic reads .env. Launcher writes config.json. 
+        # For now, let's respect config.json ONLY for 'mode' if Settings didn't pick it up, 
+        # BUT settings.py logic was: mode="operation" default or from env.
+        # To respect Launcher selection (which writes to config.json), we might need to read config.json if we want the launcher to work "as is".
+        
+        # Hybrid Approach: Read config.json for MODE specifically because Launcher controls it.
+        # Settings class doesn't auto-read config.json yet.
+        try:
+             with open("config.json", "r", encoding="utf-8") as f:
+                config = json.load(f)
+                mode = config.get("mode", settings.mode)
+        except:
+             mode = settings.mode
 
         # 4. Configurar DB Environment (Usando Config)
         database.set_db_mode(mode)
         database.init_db() 
         print(f"[Main] Modo detectado: {mode.upper()}")
+        
+        # 5. Iniciar Servidor de Métricas (Puerto 8000)
+        # Note: If Gateway uses 8000, we need another port. Gateway logic uses 8000 too?
+        # Let's check Gateway below.
+        from src.utils.metrics import start_metrics_server
+        try:
+             start_metrics_server(port=9090) # Use 9090 for Prometheus
+             print(f"[Main] Métricas expuestas en puerto 9090")
+        except Exception as e:
+             print(f"[Main] Error iniciando métricas: {e}")
         
         # A) Dashboard (Analítica)
         print("[Main] Lanzando Dashboard...", file=sys.stderr)
@@ -55,17 +79,17 @@ def main():
             mock_process = subprocess.Popen(mock_cmd, cwd=base_dir) 
             time.sleep(2) 
             
-        # E) Disposition Monitor (v12.5 - Auto Capture)
+        # E) Gateway Server (Port 8000 for Extension)
         if mode in ["operation", "test"]:
-            print("[Main] Lanzando Monitor de Disposiciones...", file=sys.stderr)
+            print("[Main] Lanzando Gateway (Extension Listener)...", file=sys.stderr)
             try:
-                dispo_process = subprocess.Popen(
-                    [sys.executable, dispo_monitor_script],
+                gateway_process = subprocess.Popen(
+                    [sys.executable, gateway_script],
                     stdout=sys.stdout, # Log to console
                     stderr=sys.stderr
                 )
             except Exception as e:
-                print(f"[Main] Error iniciando monitor: {e}", file=sys.stderr)
+                print(f"[Main] Error iniciando gateway: {e}", file=sys.stderr)
 
         # C) Audio (Backend)
         # PIPE stdout para capturar transcripciones en el Overlay
@@ -120,8 +144,8 @@ def main():
         if mock_process is not None and mock_process.poll() is None:
             mock_process.terminate()
             
-        if dispo_process is not None and dispo_process.poll() is None:
-            dispo_process.terminate()
+        if gateway_process is not None and gateway_process.poll() is None:
+            gateway_process.terminate()
             
         print("[Main] Todo cerrado. Hasta luego.")
 

@@ -7,6 +7,14 @@ import json
 import time
 import os
 
+# from src.config.settings import settings # Lazy import preferred or handled inside class if possible to avoid circular dep issues in UI scripts
+# However, this is a standalone UI script in many cases.
+# Let's keep reading config.json for UI specific things like "cleanup_delay" if not in settings, 
+# BUT migration plan was to remove config.json dependence.
+# Implementation Plan said: "Use settings for Deepgram key and URL". But Overlay doesn't direct connect to Deepgram (Runtime does).
+# Overlay uses `config` mostly for UI parameters.
+# Let's stick to reading config.json for UI params for now to be safe, as Settings class didn't include CLEANUP_MS.
+
 def load_config():
     try:
         with open("config.json", "r", encoding="utf-8") as f:
@@ -306,6 +314,37 @@ class SubtitleOverlay:
                     clean_text = msg.replace("SUGGESTION:", "").strip()
                     self.ai_label.config(text=f"💡 {clean_text}")
                     self.last_ai_update = time.time()
+                
+                elif msg.startswith("PREDICTION:"):
+                    # --- NEW: Call Outcome Prediction ---
+                    # Expecting JSON string after "PREDICTION:"
+                    try:
+                        import json
+                        data = json.loads(msg.replace("PREDICTION:", "").strip())
+                        
+                        prob = data.get("probability", 0.0)
+                        outcome = data.get("outcome", "Unknown")
+                        conf_text = data.get("confidence_text", "0%")
+                        
+                        # Color logic
+                        color = "#FFFFFF"
+                        icon = "🔮"
+                        if prob > 0.7:
+                            color = "#00FF00" # Green for High Transfer Chance
+                            icon = "⭐"
+                        elif prob < 0.3:
+                            color = "#FF0000" # Red for Low Chance
+                            icon = "🛑"
+                        
+                        self.root.title(f"Subtitulado Inteligente - {icon} {outcome} ({conf_text})")
+                        
+                        # Also flash it in the HUD (ai_label)
+                        self.ai_label.config(text=f"{icon} PREDICCIÓN: {outcome} ({conf_text})", fg=color)
+                        self.last_ai_update = time.time() # Update AI label timestamp
+                    except json.JSONDecodeError:
+                        print(f"Error decoding PREDICTION JSON: {msg}")
+                    except Exception as e:
+                        print(f"Error processing PREDICTION message: {e}")
                     
                 else:
                     # Fallback (Legacy or Plain Print)

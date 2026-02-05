@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VICIdial Test Environment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a2e;
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .info-bar {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            color: #888;
+        }
+
+        .info-bar span {
+            color: #4FC3F7;
+        }
+
+        .status-panel {
+            background: #262730;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .current-status {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .status-PAUSED {
+            color: #9E9E9E;
+        }
+
+        .status-READY {
+            color: #2196F3;
+        }
+
+        .status-RINGING {
+            color: #FFEB3B;
+        }
+
+        .status-LIVE_CALL {
+            color: #4CAF50;
+        }
+
+        .status-DISPOSITION {
+            color: #FF9800;
+        }
+
+        .status-DEAD_CALL {
+            color: #F44336;
+        }
+
+        .call-info {
+            background: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .call-info h3 {
+            margin-bottom: 15px;
+            color: #4FC3F7;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .info-item {
+            background: #262730;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .info-item label {
+            font-size: 12px;
+            color: #888;
+            display: block;
+        }
+
+        .info-item span {
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 15px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-state {
+            background: linear-gradient(135deg, #2196F3 0%, #1565C0 100%);
+            color: white;
+        }
+
+        .dispositions {
+            background: #262730;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .dispositions h3 {
+            margin-bottom: 15px;
+        }
+
+        .dispo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .dispo-btn {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .dispo-btn.positive {
+            background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+            color: white;
+        }
+
+        .dispo-btn.negative {
+            background: linear-gradient(135deg, #F44336 0%, #C62828 100%);
+            color: white;
+        }
+
+        .dispo-btn.neutral {
+            background: linear-gradient(135deg, #9E9E9E 0%, #616161 100%);
+            color: white;
+        }
+
+        .log-panel {
+            margin-top: 20px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 15px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .log-entry {
+            padding: 5px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .log-time {
+            color: #666;
+        }
+
+        .log-event {
+            color: #4FC3F7;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- VICIdial-like content for extension detection -->
+    <div class="header">
+        <h1>🧪 VICIdial Test Environment</h1>
+        <div class="info-bar">
+            <div>Logged in as User: <span id="agentId">1001</span></div>
+            <div>to campaign: <span id="campaign">SALES_EN</span></div>
+            <div>UID: <span id="callUid">-</span></div>
+        </div>
+    </div>
+
+    <div class="status-panel">
+        <div class="current-status" id="statusDisplay">YOU ARE PAUSED</div>
+        <div id="statusSubtext">Click a state button below to simulate agent states</div>
+    </div>
+
+    <div class="call-info" id="callInfoPanel">
+        <h3>📞 Current Call</h3>
+        <div class="info-grid">
+            <div class="info-item">
+                <label>Phone:</label>
+                <span id="phone">(555) 123-4567</span>
+            </div>
+            <div class="info-item">
+                <label>Lead ID:</label>
+                <span id="leadId">12345678</span>
+            </div>
+            <div class="info-item">
+                <label>Name:</label>
+                <span id="customerName">John Smith</span>
+            </div>
+            <div class="info-item">
+                <label>Call ID:</label>
+                <span id="callId">3528438962</span>
+            </div>
+        </div>
+    </div>
+
+    <h3 style="margin-bottom: 10px;">🎮 Simulate Agent States</h3>
+    <div class="controls">
+        <button class="btn-state" onclick="setState('PAUSED')">⏸️ PAUSED</button>
+        <button class="btn-state" onclick="setState('READY')">✅ READY</button>
+        <button class="btn-state" onclick="setState('RINGING')">🔔 RINGING</button>
+        <button class="btn-state" onclick="setState('LIVE_CALL')">📞 LIVE CALL</button>
+        <button class="btn-state" onclick="setState('DISPOSITION')">📝 DISPOSITION</button>
+        <button class="btn-state" onclick="setState('DEAD_CALL')">❌ DEAD CALL</button>
+    </div>
+
+    <div class="dispositions" id="dispoPanel">
+        <h3>📋 CALL DISPOSITION</h3>
+        <div class="dispo-grid">
+            <button class="dispo-btn positive" onclick="selectDispo('XFER')">📞 XFER</button>
+            <button class="dispo-btn positive" onclick="selectDispo('SPXFER')">🇪🇸 SPXFER</button>
+            <button class="dispo-btn positive" onclick="selectDispo('SALE')">💰 SALE</button>
+            <button class="dispo-btn neutral" onclick="selectDispo('CALLBK')">📅 CALLBK</button>
+            <button class="dispo-btn negative" onclick="selectDispo('NI')">👎 NI</button>
+            <button class="dispo-btn negative" onclick="selectDispo('DNC')">🚫 DNC</button>
+            <button class="dispo-btn neutral" onclick="selectDispo('NA')">❓ NA</button>
+            <button class="dispo-btn neutral" onclick="selectDispo('B')">📵 BUSY</button>
+        </div>
+    </div>
+
+    <div class="log-panel">
+        <div style="color: #4CAF50; margin-bottom: 10px;">📡 Extension Activity Log:</div>
+        <div id="logContainer">
+            <div class="log-entry">Waiting for extension events...</div>
+        </div>
+    </div>
+
+    <script>
+        let currentState = 'PAUSED';
+        let callCounter = 0;
+
+        function generateCallId() {
+            return Math.floor(1000000000 + Math.random() * 9000000000).toString();
+        }
+
+        function generateUid() {
+            return `V${Date.now()}-${Math.random().toString(36).substr(2, 4).toUpperCase()}`;
+        }
+
+        function log(message) {
+            const container = document.getElementById('logContainer');
+            const time = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.innerHTML = `<span class="log-time">[${time}]</span> <span class="log-event">${message}</span>`;
+            container.insertBefore(entry, container.firstChild);
+
+            // Keep only last 20 entries
+            while (container.children.length > 20) {
+                container.removeChild(container.lastChild);
+            }
+        }
+
+        function setState(state) {
+            currentState = state;
+            const display = document.getElementById('statusDisplay');
+            const subtext = document.getElementById('statusSubtext');
+            const dispoPanel = document.getElementById('dispoPanel');
+
+            // Update display
+            display.className = `current-status status-${state}`;
+
+            switch (state) {
+                case 'PAUSED':
+                    display.textContent = 'YOU ARE PAUSED';
+                    subtext.textContent = 'Agent is on break';
+                    dispoPanel.classList.add('hidden');
+                    break;
+                case 'READY':
+                    display.textContent = 'READY - Waiting for Call';
+                    subtext.textContent = 'Ready to receive calls';
+                    dispoPanel.classList.add('hidden');
+                    break;
+                case 'RINGING':
+                    display.textContent = 'RING - Incoming Call';
+                    subtext.textContent = 'Answering...';
+                    dispoPanel.classList.add('hidden');
+                    break;
+                case 'LIVE_CALL':
+                    // Generate new call data
+                    const newCallId = generateCallId();
+                    const newUid = generateUid();
+                    document.getElementById('callId').textContent = newCallId;
+                    document.getElementById('callUid').textContent = newUid;
+
+                    display.textContent = 'LIVE CALL - On Call';
+                    subtext.textContent = `Call ID: ${newCallId}`;
+                    dispoPanel.classList.add('hidden');
+
+                    log(`📞 NEW CALL started: ${newCallId}`);
+                    callCounter++;
+                    break;
+                case 'DISPOSITION':
+                    display.textContent = 'CALL DISPOSITION';
+                    subtext.textContent = 'Select a disposition';
+                    dispoPanel.classList.remove('hidden');
+                    break;
+                case 'DEAD_CALL':
+                    display.textContent = 'DEAD CALL - Call Ended';
+                    subtext.textContent = 'Customer hung up';
+                    dispoPanel.classList.add('hidden');
+                    break;
+            }
+
+            log(`🔄 State changed to: ${state}`);
+        }
+
+        function selectDispo(dispo) {
+            const callId = document.getElementById('callId').textContent;
+            log(`📝 DISPOSITION: ${dispo} selected for call ${callId}`);
+
+            // Flash the button
+            event.target.style.transform = 'scale(0.95)';
+            setTimeout(() => event.target.style.transform = '', 100);
+
+            // Auto-transition to READY after 1 second
+            setTimeout(() => {
+                setState('READY');
+            }, 1000);
+        }
+
+        // Listen for extension messages (if any)
+        window.addEventListener('message', function (event) {
+            if (event.data && event.data.type === 'OAM_EXTENSION') {
+                log(`📡 Extension: ${event.data.message}`);
+            }
+        });
+
+        // Initial log
+        log('🧪 Test environment loaded. Extension should detect this page.');
+        log('💡 Try changing states and selecting dispositions!');
+    </script>
+</body>
+
+</html>

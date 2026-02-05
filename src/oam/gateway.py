@@ -211,6 +211,21 @@ class OAMHandler(http.server.BaseHTTPRequestHandler):
             except Exception as e:
                 print(f"❌ [Gateway] Quick Log Failed: {e}")
                 
+        # ========== DEBUGGING ==========
+        elif evt_type == "DEBUG_DOM_DUMP":
+            print(f"🕵️ [Gateway] Received DOM Dump (~{len(str(data))} bytes)")
+            try:
+                # Save to Project Root for visibility
+                root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../"))
+                dump_path = os.path.join(root_dir, "debug_dom_dump.json")
+                
+                with open(dump_path, "w", encoding="utf-8") as f:
+                    json.dump(data, f, indent=2)
+                    
+                print(f"💾 [Gateway] Saved DOM Dump to: {dump_path}")
+            except Exception as e:
+                print(f"❌ [Gateway] Failed to save dump: {e}")
+
         # ========== BRIDGE EVENTS ==========
         elif evt_type == "BRIDGE_INIT":
             url = data.get("url", "unknown")

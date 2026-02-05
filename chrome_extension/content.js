@@ -92,215 +92,145 @@
     // ========== EXTRACTORS ==========
 
     /**
+     * Helper: Try to find an element's value across all accessible frames
+     */
+    function findValueInFrames(selectors) {
+        // Convert single selector to array
+        if (!Array.isArray(selectors)) selectors = [selectors];
+
+        // 1. Search in current window
+        for (let sel of selectors) {
+            const el = document.querySelector(sel);
+            if (el) {
+                return (el.innerText || el.value || "").trim();
+            }
+        }
+
+        // 2. Search in all frames recursively (BFS)
+        const queue = [window.top];
+        const visited = new Set();
+
+        while (queue.length > 0) {
+            const win = queue.shift();
+            if (visited.has(win)) continue;
+            visited.add(win);
+
+            try {
+                const doc = win.document;
+                if (doc) {
+                    for (let sel of selectors) {
+                        const el = doc.querySelector(sel);
+                        if (el) {
+                            const val = (el.innerText || el.value || "").trim();
+                            if (val) return val;
+                        }
+                    }
+                }
+
+                // Add child frames to queue
+                if (win.frames) {
+                    for (let i = 0; i < win.frames.length; i++) {
+                        queue.push(win.frames[i]);
+                    }
+                }
+            } catch (e) {
+                // Cross-origin access blocked
+            }
+        }
+        return null;
+    }
+
+    /**
      * Extract comprehensive context from VICIdial page
      */
     function extractContext() {
-        const bodyText = document.body.innerText || "";
-        const html = document.body.innerHTML || "";
-
-        // Try to get text from parent frame if available (VICIdial uses framesets)
-        let parentText = "";
-        let topText = "";
+        // Collect text from all frames for State Detection
+        let allText = document.body.innerText || "";
         try {
-            if (window.parent && window.parent !== window && window.parent.document && window.parent.document.body) {
-                parentText = window.parent.document.body.innerText || "";
-            }
-            if (window.top && window.top !== window && window.top.document && window.top.document.body) {
-                topText = window.top.document.body.innerText || "";
-            }
-        } catch (e) {
-            // Cross-origin frame access blocked, that's expected
-        }
-
-        // Method 2: Use localStorage to share state between frames
-        // Each frame that can detect a state will update localStorage with timestamp
-        let storedState = "";
-        let directlyDetectedState = "";
-
-        try {
-            const now = Date.now();
-
-            // First, detect state directly from THIS frame's text
-            if (bodyText.includes("YOU ARE PAUSED") || bodyText.includes("NO LIVE CALL")) {
-                directlyDetectedState = "PAUSED";
-                localStorage.setItem('oam_vici_state', JSON.stringify({ state: 'PAUSED', ts: now }));
-            } else if (bodyText.includes("LIVE CALL") || bodyText.includes("HANGUP CUSTOMER") ||
-                bodyText.includes("STATUS: Incoming") || bodyText.includes("RECORDING FILE")) {
-                directlyDetectedState = "LIVE_CALL";
-                localStorage.setItem('oam_vici_state', JSON.stringify({ state: 'LIVE_CALL', ts: now }));
-            } else if (bodyText.includes("CALL DISPOSITION") || bodyText.includes("DISPOSITION CALL")) {
-                directlyDetectedState = "DISPOSITION";
-                localStorage.setItem('oam_vici_state', JSON.stringify({ state: 'DISPOSITION', ts: now }));
-            } else if (bodyText.includes("DEAD") || bodyText.includes("HUNGUP")) {
-                directlyDetectedState = "DEAD_CALL";
-                localStorage.setItem('oam_vici_state', JSON.stringify({ state: 'DEAD_CALL', ts: now }));
-            }
-
-            // Read stored state (only use if fresh - within 5 seconds)
-            const stored = localStorage.getItem('oam_vici_state');
-            if (stored) {
-                try {
-                    const parsed = JSON.parse(stored);
-                    // Only use stored state if it's fresh (less than 5 seconds old)
-                    if (parsed.ts && (now - parsed.ts) < 5000) {
-                        storedState = parsed.state;
-                    }
-                } catch (e) {
-                    // Old format, just use the string
-                    storedState = stored;
+            if (window.top && window.top.document) {
+                allText += " " + window.top.document.body.innerText;
+                // Also traverse frames for text
+                for (let i = 0; i < window.top.frames.length; i++) {
+                    try {
+                        allText += " " + window.top.frames[i].document.body.innerText;
+                    } catch (e) { }
                 }
             }
-        } catch (e) { /* localStorage blocked */ }
+        } catch (e) { }
 
-        // If we directly detected a state, use that; otherwise use stored state
-        const effectiveStoredState = directlyDetectedState || storedState;
-
-        // Combined text from all accessible frames + stored state
-        const allText = bodyText + " " + parentText + " " + topText + " STATE:" + effectiveStoredState;
-
-        // DEBUG: Log what we see
-        if (DEBUG && Math.random() < 0.05) { // Log 5% of polls
-            console.log("[OAM-Bridge] URL:", window.location.pathname);
-            console.log("[OAM-Bridge] Direct detected:", directlyDetectedState);
-            console.log("[OAM-Bridge] Stored state:", storedState);
-            console.log("[OAM-Bridge] Text (first 300):", allText.substring(0, 300));
-        }
-
-        // 1. Detect Agent State - Multiple patterns for different VICIdial versions
+        // --- 1. Detect Agent State ---
+        // Enhanced State Detection using aggregated text
         let state = "UNKNOWN";
 
-        // PRIORITY 1: Use directly detected state if available
-        if (directlyDetectedState) {
-            state = directlyDetectedState;
-        }
-        // PRIORITY 2: Check stored state from localStorage (with timestamp validation)
-        if (state === "UNKNOWN" && effectiveStoredState) {
-            state = effectiveStoredState;
-        }
-
-        // PRIORITY 3: Pattern matching as fallback (only if state is still UNKNOWN)
-        // PAUSED states
-        if (state === "UNKNOWN" && (allText.includes("YOU ARE PAUSED") ||
+        // PAUSED
+        if (allText.includes("YOU ARE PAUSED") ||
             allText.includes("NO LIVE CALL") ||
-            html.includes("PausedAgent") ||
-            html.includes(">PAUSED<") ||
-            document.querySelector('#PauseCodeSelectBox, .pause_code_select'))) {
-            state = "PAUSED";
-        }
-        // LIVE CALL states - check for HANGUP CUSTOMER button
-        // The button might be in the parent frame, so we check multiple ways
-        let hangupButtonExists = false;
-        try {
-            // Check in current frame
-            hangupButtonExists = !!document.querySelector('input[value*="HANGUP"], button:contains("HANGUP"), [onclick*="hangup"], #HangupBothLines');
-            // Check in parent frame
-            if (!hangupButtonExists && window.parent && window.parent.document) {
-                hangupButtonExists = !!window.parent.document.querySelector('input[value*="HANGUP"], [onclick*="hangup"]');
-            }
-            // Check in top frame
-            if (!hangupButtonExists && window.top && window.top.document) {
-                hangupButtonExists = !!window.top.document.querySelector('input[value*="HANGUP"], [onclick*="hangup"]');
-            }
-        } catch (e) { /* cross-origin */ }
+            findValueInFrames('#PauseCodeSelectBox')) state = "PAUSED";
 
-        if (state === "UNKNOWN" && (allText.includes("LIVE CALL") ||
-            allText.includes("On Call") ||
+        // LIVE CALL (Priority)
+        if (allText.includes("LIVE CALL") ||
             allText.includes("INCALL") ||
             allText.includes("HANGUP CUSTOMER") ||
-            allText.includes("STATUS: Incoming") ||  // VICIdial shows this during calls
-            allText.includes("RECORDING FILE") ||     // Recording indicator during live call
-            allText.includes("STOP RECORDING") ||     // Stop recording button = live call
-            allText.includes("Incoming:") ||
-            html.includes("HangupChannel") ||
-            hangupButtonExists ||
-            document.querySelector('#HangupBothLines, #ParkCall, [onclick*="customer_3way_hangup"]'))) {
-            state = "LIVE_CALL";
-        }
-        // DISPOSITION states
-        if (state === "UNKNOWN" && (allText.includes("CALL DISPOSITION") ||
-            allText.includes("Dispositioning") ||
-            allText.includes("DispoSelectBox") ||
-            html.includes("DispoSelection") ||
-            document.querySelector('#DispoSelectContent, #DispoSelectBox'))) {
-            state = "DISPOSITION";
-        }
-        // DEAD CALL / HUNGUP states
-        if (state === "UNKNOWN" && (allText.includes("DEAD CALL") ||
-            allText.includes("CALL HUNGUP") ||
-            allText.includes("Call Ended") ||
-            allText.includes("HUNGUP") ||
-            allText.includes("DEAD") ||
-            html.includes(">HUNGUP<") ||
-            document.querySelector('[onclick*="HANGUP"], #CalLHungupButton'))) {
-            state = "DEAD_CALL";
-        }
-        // READY states
-        if (state === "UNKNOWN" && (allText.includes("READY") ||
-            allText.includes("Waiting for Call") ||
-            allText.includes("NO LIVE CALL") ||
-            html.includes("WaitingForCall"))) {
-            state = "READY";
-        }
-        // RINGING states
-        if (state === "UNKNOWN" && (allText.includes("RING") ||
-            allText.includes("Ringing") ||
-            allText.includes("INCOMING"))) {
-            state = "RINGING";
+            findValueInFrames('input[value*="HANGUP"]')) state = "LIVE_CALL";
+
+        // DISPOSITION
+        if (allText.includes("CALL DISPOSITION") ||
+            findValueInFrames('#DispoSelectContent')) state = "DISPOSITION";
+
+        // DEAD
+        if (allText.includes("DEAD CALL") || allText.includes("Call Ended")) state = "DEAD_CALL";
+
+        // WAITING
+        if (allText.includes("Waiting for Call")) state = "READY";
+
+
+        // --- 2. Extract Metadata (Deep Search) ---
+
+        // A. Agent User
+        // Look for "Logged in as User: 1001" or inputs
+        let agentUser = findValueInFrames(['#user', 'input[name="user"]', 'input[name="PHP_AUTH_USER"]']);
+        if (!agentUser) {
+            const m = allText.match(/User:\s*(\d+)/i);
+            if (m) agentUser = m[1];
         }
 
-        // 2. Extract Agent Info
-        const agentMatch = allText.match(/Logged in as User:\s*(\d+)/i) ||
-            allText.match(/Agent:\s*(\d+)/i) ||
-            allText.match(/user[=:]\s*(\d+)/i);
-
-        const campMatch = allText.match(/to campaign:\s*([A-Z0-9_]+)/i) ||
-            bodyText.match(/Campaign:\s*([A-Z0-9_]+)/i);
-
-        // 3. Extract Call Info
-        const callIdMatch = bodyText.match(/UID:\s*([A-Z0-9\-]+)/i) ||
-            bodyText.match(/Call ID:\s*(\d+)/i) ||
-            bodyText.match(/uniqueid[=:]\s*([0-9\.]+)/i) ||
-            html.match(/uniqueid[='"]\s*([0-9\.]+)/i);
-
-        const phoneMatch = bodyText.match(/Phone:\s*\(?(\d{3})\)?[\s\-]?(\d{3})[\s\-]?(\d{4})/i) ||
-            bodyText.match(/\((\d{3})\)\s*(\d{3})-(\d{4})/);
-
-        // 4. Extract Lead Info
-        const leadIdMatch = bodyText.match(/Lead ID:\s*(\d+)/i) ||
-            html.match(/lead_id[='"]\s*(\d+)/i);
-
-        const nameMatch = bodyText.match(/Name:\s*([A-Za-z\s]+)/i);
-
-        // 5. Extract Disposition (if on dispo screen)
-        let currentDisposition = null;
-        if (state === "DISPOSITION") {
-            // Look for selected disposition
-            const selectedDispo = document.querySelector('.dispo_selected, .selected_dispo, [class*="selected"]');
-            if (selectedDispo) {
-                currentDisposition = selectedDispo.innerText.trim();
-            }
-            // Also check for common disposition selectors
-            const dispoOptions = document.querySelectorAll('[onclick*="DispoSelect"], [onclick*="dispo"], .dispo_option');
-            dispoOptions.forEach(el => {
-                if (el.classList.contains('selected') || el.getAttribute('checked')) {
-                    currentDisposition = el.innerText.trim() || el.value;
-                }
-            });
+        // B. Campaign
+        let campaign = findValueInFrames(['#campaign', 'input[name="campaign"]', '#VD_campaign']);
+        if (!campaign) {
+            const m = allText.match(/Campaign:\s*([A-Z0-9_]+)/i);
+            if (m) campaign = m[1];
         }
 
-        // 6. Extract Auxiliary Status
-        const pauseCodeMatch = bodyText.match(/Pause Code:\s*([A-Z0-9_]+)/i);
+        // C. Phone Number
+        let phone = findValueInFrames([
+            '#phone_number',
+            'input[name="phone_number"]',
+            '#phone_number_display',
+            'span[id*="phone"]'
+        ]);
+        if (!phone) {
+            const m = allText.match(/\(?(\d{3})\)?[\s.-]?(\d{3})[\s.-]?(\d{4})/);
+            if (m) phone = m[0];
+        }
+
+        // D. Lead ID
+        let leadId = findValueInFrames(['#lead_id', 'input[name="lead_id"]', '#LeadId_display']);
+
+        // E. Customer Name
+        let name = findValueInFrames(['#first_name', 'input[name="first_name"]']);
+        const lastName = findValueInFrames(['#last_name', 'input[name="last_name"]']);
+        if (name && lastName) name = `${name} ${lastName}`;
+
 
         return {
             state: state,
-            agent_user: agentMatch ? agentMatch[1] : null,
-            campaign: campMatch ? campMatch[1] : null,
-            call_id: callIdMatch ? callIdMatch[1] : null,
-            phone: phoneMatch ? `(${phoneMatch[1]}) ${phoneMatch[2]}-${phoneMatch[3]}` : null,
-            lead_id: leadIdMatch ? leadIdMatch[1] : null,
-            customer_name: nameMatch ? nameMatch[1].trim() : null,
-            disposition: currentDisposition,
-            pause_code: pauseCodeMatch ? pauseCodeMatch[1] : null,
+            agent_user: agentUser,
+            campaign: campaign,
+            call_id: findValueInFrames(['#vendor_lead_code', 'input[name="vendor_lead_code"]']) || `Gen-${Date.now()}`, // Fallback
+            phone: phone,
+            lead_id: leadId,
+            customer_name: name,
+            disposition: null, // Will be filled by dispo listener
             url: window.location.href
         };
     }
@@ -552,22 +482,115 @@
         });
     }
 
-    // ========== INITIALIZATION ==========
+    // ========== DEBUGGING TOOL ==========
 
-    function init() {
-        log("🚀 VICIdial Intelligence Bridge loaded");
+    function scanDOM(win = window, depth = 0) {
+        let structure = {
+            url: win.location.href,
+            depth: depth,
+            inputs: [],
+            frames: []
+        };
 
-        // Initial context extraction
-        const ctx = extractContext();
-        lastState = ctx.state;
-        lastCallId = ctx.call_id;
+        try {
+            const doc = win.document;
 
-        // DEBUG: Visual indicator that extension is running
-        if (DEBUG) {
-            const indicator = document.createElement('div');
-            indicator.id = 'oam-debug-indicator';
-            indicator.innerHTML = `🔌 OAM Bridge: <b>${ctx.state}</b>`;
-            indicator.style.cssText = `
+            // 1. Capture potentially interesting inputs/elements
+            const elements = doc.querySelectorAll('input, select, textarea, span[id], div[id], b, font');
+            elements.forEach(el => {
+                // Filter only potentially interesting elements to reduce noise
+                const id = el.id || "";
+                const name = el.name || "";
+                const cls = el.className || "";
+                const val = (el.value || el.innerText || "").trim().substring(0, 50); // Truncate value
+
+                // Keep if it has ID, Name, or interesting text
+                if (id || name || (val.length > 2 && val.length < 50)) {
+                    structure.inputs.push({
+                        tag: el.tagName,
+                        id: id,
+                        name: name,
+                        class: cls,
+                        value: val,
+                        // Parent hint
+                        parent: el.parentElement ? (el.parentElement.id || el.parentElement.className) : ""
+                    });
+                }
+            });
+
+            // 2. Recurse into frames
+            if (win.frames && win.frames.length > 0) {
+                for (let i = 0; i < win.frames.length; i++) {
+                    try {
+                        structure.frames.push(scanDOM(win.frames[i], depth + 1));
+                    } catch (e) {
+                        structure.frames.push({ error: "Access Denied (Cross-Origin)" });
+                    }
+                }
+            }
+
+        } catch (e) {
+            structure.error = e.message;
+        }
+
+        return structure;
+    }
+
+    sendEvent("DEBUG_DOM_DUMP", fullDump);
+    alert("DOM Structure Sent to Gateway! Please check the console/logs.");
+}
+    });
+
+function createDebugButton() {
+    if (document.getElementById('oam-debug-btn')) return;
+
+    const btn = document.createElement('button');
+    btn.id = 'oam-debug-btn';
+    btn.innerHTML = "🕵️ EXTRAER DATOS (DEBUG)";
+    btn.style.cssText = `
+            position: fixed;
+            bottom: 50px;
+            right: 10px;
+            z-index: 999999;
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        `;
+    btn.onclick = function () {
+        btn.innerHTML = "⏳ ESCANEANDO...";
+        const fullDump = scanDOM(window);
+        sendEvent("DEBUG_DOM_DUMP", fullDump);
+        setTimeout(() => {
+            btn.innerHTML = "✅ ENVIADO";
+            setTimeout(() => btn.innerHTML = "🕵️ EXTRAER DATOS (DEBUG)", 2000);
+        }, 500);
+    };
+    document.body.appendChild(btn);
+}
+
+// ========== INITIALIZATION ==========
+
+function init() {
+    log("🚀 VICIdial Intelligence Bridge loaded");
+
+    createDebugButton(); // Inject button
+
+    // Initial context extraction
+    const ctx = extractContext();
+    lastState = ctx.state;
+    lastCallId = ctx.call_id;
+
+    // DEBUG: Visual indicator that extension is running
+    if (DEBUG) {
+        const indicator = document.createElement('div');
+        indicator.id = 'oam-debug-indicator';
+        indicator.innerHTML = `🔌 OAM Bridge: <b>${ctx.state}</b>`;
+        indicator.style.cssText = `
                 position: fixed;
                 bottom: 10px;
                 right: 10px;
@@ -580,45 +603,45 @@
                 z-index: 999999;
                 cursor: pointer;
             `;
-            indicator.onclick = () => indicator.remove();
-            document.body.appendChild(indicator);
+        indicator.onclick = () => indicator.remove();
+        document.body.appendChild(indicator);
 
-            // Update indicator periodically
-            setInterval(() => {
-                const ind = document.getElementById('oam-debug-indicator');
-                if (ind) {
-                    const currentCtx = extractContext();
-                    ind.innerHTML = `🔌 OAM: <b>${currentCtx.state}</b> | 📡 ${connectionStatus}`;
-                }
-            }, 1000);
-        }
-
-        // Start polling
-        setInterval(pollState, POLL_INTERVAL);
-
-        // Setup listeners
-        setupDispositionListener();
-        setupFormListener();
-        setupKeyboardShortcuts();
-
-        // Notify popup that content script is active
-        chrome.runtime.sendMessage({
-            type: "CONTENT_SCRIPT_READY",
-            url: window.location.href
-        });
-
-        // Initial status
-        sendEvent("BRIDGE_INIT", {
-            url: window.location.href,
-            initial_state: ctx.state
-        });
+        // Update indicator periodically
+        setInterval(() => {
+            const ind = document.getElementById('oam-debug-indicator');
+            if (ind) {
+                const currentCtx = extractContext();
+                ind.innerHTML = `🔌 OAM: <b>${currentCtx.state}</b> | 📡 ${connectionStatus}`;
+            }
+        }, 1000);
     }
 
-    // Wait for DOM to be ready
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
-    } else {
-        init();
-    }
+    // Start polling
+    setInterval(pollState, POLL_INTERVAL);
 
-})();
+    // Setup listeners
+    setupDispositionListener();
+    setupFormListener();
+    setupKeyboardShortcuts();
+
+    // Notify popup that content script is active
+    chrome.runtime.sendMessage({
+        type: "CONTENT_SCRIPT_READY",
+        url: window.location.href
+    });
+
+    // Initial status
+    sendEvent("BRIDGE_INIT", {
+        url: window.location.href,
+        initial_state: ctx.state
+    });
+}
+
+// Wait for DOM to be ready
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+} else {
+    init();
+}
+
+}) ();

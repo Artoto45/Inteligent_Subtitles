@@ -3,6 +3,10 @@ import datetime
 import os
 import sys
 import json
+from src.utils.logging_config import setup_logging
+from src.utils.retry import retry_operation
+
+logger = setup_logging("Database")
 
 # Configuración
 DB_FILE = "intel_subs.db" # Default Operation
@@ -18,7 +22,7 @@ def set_db_mode(mode):
         DB_FILE = "intel_subs_test.db"
     else:
         DB_FILE = "intel_subs.db"
-    print(f"[DB] Modo: {mode.upper()} -> {DB_FILE}", file=sys.stderr)
+    logger.info(f"Modo: {mode.upper()} -> {DB_FILE}")
 
 def get_connection():
     """Establece conexión con la base de datos."""
@@ -121,10 +125,11 @@ def init_db():
 
         conn.commit()
         conn.close()
-        # print("[DB] Base de datos inicializada correctamente.", file=sys.stderr)
+        logger.debug("Base de datos inicializada correctamente.")
     except Exception as e:
-        print(f"[DB] Error inicializando base de datos: {e}", file=sys.stderr)
+        logger.error(f"Error inicializando base de datos: {e}")
 
+@retry_operation(exceptions=sqlite3.OperationalError)
 def update_session_outcome(session_id, outcome):
     """Actualiza el resultado de negocio de una sesión."""
     try:
@@ -134,7 +139,7 @@ def update_session_outcome(session_id, outcome):
         conn.commit()
         conn.close()
     except Exception as e:
-        print(f"[DB] Error actualizando outcome: {e}", file=sys.stderr)
+        logger.error(f"Error actualizando outcome: {e}")
 
 def get_first_activity_today():
     """Devuelve la hora de la primera sesión de hoy (LOCAL) para calcular shift."""
@@ -160,7 +165,7 @@ def get_first_activity_today():
             
         return None
     except Exception as e:
-        print(f"Error getting first activity: {e}", file=sys.stderr)
+        logger.error(f"Error getting first activity: {e}")
         return None
 
 def get_total_session_duration_today():
@@ -184,9 +189,10 @@ def get_total_session_duration_today():
             return float(result) / 60.0 # Segundos a Minutos
         return 0.0
     except Exception as e:
-        print(f"Error calculating duration: {e}", file=sys.stderr)
+        logger.error(f"Error calculating duration: {e}")
         return 0.0
 
+@retry_operation(exceptions=sqlite3.OperationalError)
 def create_session(session_id):
     """Registra una nueva sesión en la DB."""
     try:
@@ -198,8 +204,9 @@ def create_session(session_id):
     except sqlite3.IntegrityError:
         pass
     except Exception as e:
-        print(f"[DB] Error creando sesión: {e}", file=sys.stderr)
+        logger.error(f"Error creando sesión: {e}")
 
+@retry_operation(exceptions=sqlite3.OperationalError)
 def end_session(session_id):
     """Marca el fin de una sesión y guarda estadísticas finales."""
     try:
@@ -216,15 +223,16 @@ def end_session(session_id):
         c.execute('''
             UPDATE sessions 
             SET end_time = CURRENT_TIMESTAMP,
-                avg_confidence = ?
+            avg_confidence = ?
             WHERE session_id = ?
         ''', (avg_conf, session_id))
         
         conn.commit()
         conn.close()
     except Exception as e:
-        print(f"[DB] Error cerrando sesión: {e}", file=sys.stderr)
+        logger.error(f"Error cerrando sesión: {e}")
 
+@retry_operation(exceptions=sqlite3.OperationalError)
 def insert_transcript(session_id, text, confidence, duration_ms=0, phase="Unknown", speaker="client", 
                       sentiment=None, suggestion=None, suggestion_id=None,
                       category=None, source=None, matched_pattern=None):
@@ -246,7 +254,7 @@ def insert_transcript(session_id, text, confidence, duration_ms=0, phase="Unknow
         conn.commit()
         conn.close()
     except Exception as e:
-        print(f"[DB] Error guardando transcripción: {e}", file=sys.stderr)
+        logger.error(f"Error guardando transcripción: {e}")
 
 def get_session_stats(session_id):
     """Recupera estadísticas básicas para el cierre."""

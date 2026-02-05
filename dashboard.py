@@ -417,9 +417,9 @@ else:
     
     st.markdown("---")
 
-    # 2. REVENUE & COST BREAKDOWN (v12.3)
+    # 2. REVENUE & COST BREAKDOWN (v12.3 + Sentiment Cost)
     st.subheader("💰 Revenue & Costs")
-    r1, r2, r3, r4 = st.columns(4)
+    r1, r2, r3, r4, r5 = st.columns(5)
     with r1:
         base_rev = pnl.get('base_revenue', 0)
         st.metric("Hourly Earnings", f"${base_rev:.2f}", 
@@ -430,10 +430,20 @@ else:
             help="EN×$0.50 + ES×$0.25 + Sales×$5")
     with r3:
         cost_dg = pnl.get('cost_deepgram', pnl.get('cost', 0))
-        st.metric("Deepgram Cost", f"${cost_dg:.3f}")
+        # Calculate sentiment portion (approx 10.4% of Deepgram cost when enabled)
+        # $0.0010 / ($0.0086 + $0.0010) ≈ 10.4%
+        cost_sentiment = cost_dg * 0.104  # Estimated sentiment portion
+        st.metric("Deepgram (STT)", f"${cost_dg - cost_sentiment:.3f}",
+            help="Speech-to-Text: $0.0043/min × 2 streams")
     with r4:
+        st.metric("Deepgram (Sentiment)", f"${cost_sentiment:.4f}",
+            delta="Active ✓" if cost_sentiment > 0 else None,
+            delta_color="off",
+            help="Sentiment Analysis: $0.0005/min × 2 streams")
+    with r5:
         cost_ai = pnl.get('cost_ai', 0)
-        st.metric("AI Cost (OpenAI)", f"${cost_ai:.4f}")
+        st.metric("AI (Embeddings)", f"${cost_ai:.4f}",
+            help="OpenAI Embeddings for semantic search")
 
     st.markdown("---")
 
