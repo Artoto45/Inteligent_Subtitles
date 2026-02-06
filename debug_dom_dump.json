@@ -1,426 +1,146 @@
 {
-  "url": "https://alwaysbeclosing.ai/agc/vdc_form_display.php?lead_id=17153779&list_id=3021&user=2143&pass=opentransfer247&campaign=OPENERS3&server_ip=192.168.1.160&session_id=&uniqueid=1770308497.41824&stage=DISPLAY&campaign=OPENERS3&phone_login=2143v&original_phone_login=2143&phone_pass=opentransfer247&fronter=VDAD&closer=2143&group=OPENERS3&channel_group=OPENERS3&SQLdate=2026-02-05%2011:21:55&epoch=1770308516&customer_zap_channel=SIP/OUTBOUND-00002e52&customer_server_ip=192.168.1.157&server_ip=192.168.1.160&SIPexten=2143&session_id=8600110&phone=6462873783&parked_by=17153779&dispo=&dialed_number=6462873783&dialed_label=MAIN&camp_script=&in_script=&script_width=600&script_height=582&fullname=COL%20-%20LUIS%20ARAUJO&agent_email=&recording_filename=&recording_id=&user_custom_one=&user_custom_two=&user_custom_three=&user_custom_four=&user_custom_five=&camp_custom_one=&camp_custom_two=&camp_custom_three=&camp_custom_four=&camp_custom_five=&did_id=&did_extension=&did_pattern=&did_description=&closecallid=&xfercallid=&agent_log_id=7176753&call_id=V2050821370017153779&user_group=OpenersCO&called_count=1&did_custom_one=&did_custom_two=&did_custom_three=&did_custom_four=&did_custom_five=&ig_custom_one=&ig_custom_two=&ig_custom_three=&ig_custom_four=&ig_custom_five=&web_vars=&preset_number_a=9995554443&preset_number_b=&preset_number_c=&preset_number_d=&preset_number_e=&preset_dtmf_a=&preset_dtmf_b=&hide_gender=0",
+  "url": "https://alwaysbeclosing.ai/agc/vicidial.php#",
   "depth": 0,
   "inputs": [
     {
-      "tag": "INPUT",
-      "id": "lead_id",
-      "name": "lead_id",
-      "class": "",
-      "value": "17153779",
-      "parent": "form_custom_fields"
-    },
-    {
-      "tag": "INPUT",
-      "id": "list_id",
-      "name": "list_id",
-      "class": "",
-      "value": "3021",
-      "parent": "form_custom_fields"
-    },
-    {
-      "tag": "INPUT",
-      "id": "new_list_id",
-      "name": "new_list_id",
-      "class": "",
-      "value": "",
-      "parent": "form_custom_fields"
-    },
-    {
-      "tag": "INPUT",
-      "id": "button_action",
-      "name": "button_action",
-      "class": "",
-      "value": "",
-      "parent": "form_custom_fields"
-    },
-    {
-      "tag": "INPUT",
-      "id": "user",
-      "name": "user",
-      "class": "",
-      "value": "2143",
-      "parent": "form_custom_fields"
-    },
-    {
-      "tag": "INPUT",
-      "id": "pass",
-      "name": "pass",
-      "class": "",
-      "value": "opentransfer247",
-      "parent": "form_custom_fields"
-    },
-    {
-      "tag": "INPUT",
-      "id": "call_id",
-      "name": "call_id",
-      "class": "",
-      "value": "V2050821370017153779",
-      "parent": "form_custom_fields"
-    },
-    {
-      "tag": "INPUT",
-      "id": "agent_log_id",
-      "name": "agent_log_id",
-      "class": "",
-      "value": "7176753",
-      "parent": "form_custom_fields"
-    },
-    {
-      "tag": "INPUT",
-      "id": "campaign",
-      "name": "campaign",
-      "class": "",
-      "value": "OPENERS3",
-      "parent": "form_custom_fields"
-    },
-    {
-      "tag": "INPUT",
-      "id": "user_group",
-      "name": "user_group",
-      "class": "",
-      "value": "OpenersCO",
-      "parent": "form_custom_fields"
-    },
-    {
-      "tag": "INPUT",
-      "id": "uniqueid",
-      "name": "uniqueid",
-      "class": "",
-      "value": "1770308497.41824",
-      "parent": "form_custom_fields"
-    },
-    {
-      "tag": "INPUT",
-      "id": "orig_URL",
-      "name": "orig_URL",
-      "class": "",
-      "value": "https://alwaysbeclosing.ai/agc/vdc_form_display.ph",
-      "parent": "form_custom_fields"
-    },
-    {
-      "tag": "INPUT",
-      "id": "stage",
-      "name": "stage",
-      "class": "",
-      "value": "SUBMIT",
-      "parent": "form_custom_fields"
-    },
-    {
-      "tag": "FONT",
-      "id": "",
+      "tag": "SPAN",
+      "id": "LoadingBox",
       "name": "",
       "class": "",
-      "value": "First Name",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "Header",
+      "name": "",
+      "class": "",
+      "value": "Logged in as User: 2143 on Phone: SIP/2143\u00a0 to cam",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "INPUT",
+      "id": "extension",
+      "name": "extension",
+      "class": "",
+      "value": "",
       "parent": ""
     },
     {
-      "tag": "B",
-      "id": "",
-      "name": "",
+      "tag": "INPUT",
+      "id": "custom_field_values",
+      "name": "custom_field_values",
       "class": "",
-      "value": "First Name",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "FORM_LOADED",
+      "name": "FORM_LOADED",
+      "class": "",
+      "value": "1",
       "parent": ""
     },
     {
       "tag": "FONT",
       "id": "",
       "name": "",
-      "class": "",
-      "value": "Last Name",
-      "parent": ""
+      "class": "queue_text",
+      "value": "Logged in as User",
+      "parent": "queue_text"
     },
     {
       "tag": "SPAN",
-      "id": "field_content_first_name",
+      "id": "agentchannelSPAN",
       "name": "",
       "class": "",
       "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "first_name",
-      "name": "first_name",
-      "class": "",
-      "value": "LONG",
-      "parent": "field_content_first_name"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_first_name",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "HELP_first_name",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "B",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Last Name",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "field_content_last_name",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "last_name",
-      "name": "last_name",
-      "class": "",
-      "value": "LIN",
-      "parent": "field_content_last_name"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_last_name",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "HELP_last_name",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
+      "parent": "queue_text"
     },
     {
       "tag": "FONT",
       "id": "",
       "name": "",
-      "class": "",
-      "value": "Address",
+      "class": "body_text",
+      "value": "GROUPS \u00a0 \u00a0 LOGOUT",
       "parent": ""
     },
     {
-      "tag": "B",
-      "id": "",
+      "tag": "SPAN",
+      "id": "Tabs",
       "name": "",
       "class": "",
-      "value": "Address",
-      "parent": ""
+      "value": "2026-02-05 18:12:34\u00a0 \u00a0 session ID: 8600085\n\u00a0 \u00a0Call",
+      "parent": "vicidial_form"
     },
     {
       "tag": "FONT",
       "id": "",
       "name": "",
-      "class": "",
-      "value": "City \u00a0  \u00a0 \u00a0 \u00a0 \u00a0 State",
+      "class": "body_tiny",
+      "value": "2026-02-05 18:12:34\u00a0 \u00a0 session ID: 8600085",
       "parent": ""
     },
     {
       "tag": "SPAN",
-      "id": "field_content_address1",
+      "id": "status",
       "name": "",
       "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "address1",
-      "name": "address1",
-      "class": "",
-      "value": "240 Crabapple Ln",
-      "parent": "field_content_address1"
+      "value": "2026-02-05 18:12:34",
+      "parent": "body_tiny"
     },
     {
       "tag": "SPAN",
-      "id": "P_HELP_address1",
+      "id": "sessionIDspan",
       "name": "",
       "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "HELP_address1",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "B",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "City",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "field_content_city",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "city",
-      "name": "city",
-      "class": "",
-      "value": "Bloomsburg",
-      "parent": "field_content_city"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_city",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "HELP_city",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "B",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "State",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "field_content_state",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "state",
-      "name": "state",
-      "class": "",
-      "value": "PA",
-      "parent": "field_content_state"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_state",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "HELP_state",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
+      "value": "8600085",
+      "parent": "body_tiny"
     },
     {
       "tag": "FONT",
       "id": "",
       "name": "",
-      "class": "",
-      "value": "Zip",
+      "class": "body_text",
+      "value": "Calls in Queue: 0",
       "parent": ""
     },
     {
-      "tag": "B",
-      "id": "",
+      "tag": "SPAN",
+      "id": "AgentStatusCalls",
       "name": "",
       "class": "",
-      "value": "Zip",
-      "parent": ""
+      "value": "Calls in Queue: 0",
+      "parent": "body_text"
     },
     {
       "tag": "FONT",
       "id": "",
       "name": "",
-      "class": "",
-      "value": "Email",
-      "parent": ""
+      "class": "queue_text",
+      "value": "Calls in Queue: 0",
+      "parent": "AgentStatusCalls"
     },
     {
       "tag": "SPAN",
-      "id": "field_content_postal_code",
+      "id": "AgentStatusEmails",
       "name": "",
       "class": "",
       "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "postal_code",
-      "name": "postal_code",
-      "class": "",
-      "value": "17815-3208",
-      "parent": "field_content_postal_code"
+      "parent": "body_text"
     },
     {
       "tag": "SPAN",
-      "id": "P_HELP_postal_code",
+      "id": "WelcomeBoxA",
       "name": "",
       "class": "",
       "value": "",
-      "parent": ""
+      "parent": "vicidial_form"
     },
     {
       "tag": "SPAN",
-      "id": "HELP_postal_code",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "B",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Email",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "field_content_email",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "email",
-      "name": "email",
-      "class": "",
-      "value": "",
-      "parent": "field_content_email"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_email",
+      "id": "WelcomeBoxAt",
       "name": "",
       "class": "",
       "value": "",
@@ -428,55 +148,143 @@
     },
     {
       "tag": "SPAN",
-      "id": "HELP_email",
+      "id": "MainPanel",
+      "name": "",
+      "class": "",
+      "value": "STATUS: Incoming: (956)877-8080 Group- Blind Spani",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "post_phone_time_diff_span",
       "name": "",
       "class": "",
       "value": "",
       "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "post_phone_time_diff_span_contents",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "MainStatuSSpan",
+      "name": "",
+      "class": "",
+      "value": "Incoming: (956)877-8080 Group- Blind Spanish Xfer\u00a0",
+      "parent": "body_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "timer_alt_display",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "manual_auto_next_display",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "busycallsdebug",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "DiaLControl",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "ManualQueueNotice",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "ManualQueueChoice",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "DiaLLeaDPrevieW",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "DiaLDiaLAltPhonE",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "NexTCalLPausE",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "skb_text"
     },
     {
       "tag": "FONT",
       "id": "",
       "name": "",
-      "class": "",
-      "value": "Vehicle Year",
-      "parent": ""
+      "class": "body_tiny",
+      "value": "20260205-151143_956877...",
+      "parent": "body_text"
     },
     {
-      "tag": "B",
-      "id": "",
+      "tag": "SPAN",
+      "id": "RecorDingFilename",
       "name": "",
       "class": "",
-      "value": "Vehicle Year",
-      "parent": ""
+      "value": "20260205-151143_956877...",
+      "parent": "body_tiny"
     },
     {
       "tag": "FONT",
       "id": "",
       "name": "",
-      "class": "",
-      "value": "Vehicle Make \u00a0  \u00a0 \u00a0 \u00a0 \u00a0 Vehicle Model",
-      "parent": ""
+      "class": "body_small",
+      "value": "7136924",
+      "parent": "body_text"
     },
     {
       "tag": "SPAN",
-      "id": "field_content_VehicleYear",
+      "id": "RecorDID",
       "name": "",
       "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "VehicleYear",
-      "name": "VehicleYear",
-      "class": "",
-      "value": "",
-      "parent": "field_content_VehicleYear"
+      "value": "7136924",
+      "parent": "body_small"
     },
     {
       "tag": "SPAN",
-      "id": "P_HELP_VehicleYear",
+      "id": "RecorDControl",
       "name": "",
       "class": "",
       "value": "",
@@ -484,39 +292,7 @@
     },
     {
       "tag": "SPAN",
-      "id": "HELP_VehicleYear",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "B",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Vehicle Make",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "field_content_VehicleMake",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "VehicleMake",
-      "name": "VehicleMake",
-      "class": "",
-      "value": "",
-      "parent": "field_content_VehicleMake"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_VehicleMake",
+      "id": "RecorDMute",
       "name": "",
       "class": "",
       "value": "",
@@ -524,39 +300,7 @@
     },
     {
       "tag": "SPAN",
-      "id": "HELP_VehicleMake",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "B",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Vehicle Model",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "field_content_VehicleModel",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "VehicleModel",
-      "name": "VehicleModel",
-      "class": "",
-      "value": "",
-      "parent": "field_content_VehicleModel"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_VehicleModel",
+      "id": "StRecorDControl",
       "name": "",
       "class": "",
       "value": "",
@@ -564,55 +308,7 @@
     },
     {
       "tag": "SPAN",
-      "id": "HELP_VehicleModel",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "FONT",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Odometer",
-      "parent": ""
-    },
-    {
-      "tag": "B",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Odometer",
-      "parent": ""
-    },
-    {
-      "tag": "FONT",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Vin",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "field_content_VehicleOdometer",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "VehicleOdometer",
-      "name": "VehicleOdometer",
-      "class": "",
-      "value": "",
-      "parent": "field_content_VehicleOdometer"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_VehicleOdometer",
+      "id": "SpacerSpanA",
       "name": "",
       "class": "",
       "value": "",
@@ -620,39 +316,7 @@
     },
     {
       "tag": "SPAN",
-      "id": "HELP_VehicleOdometer",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "B",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Vin",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "field_content_vehicleVin",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "vehicleVin",
-      "name": "vehicleVin",
-      "class": "",
-      "value": "",
-      "parent": "field_content_vehicleVin"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_vehicleVin",
+      "id": "WebFormSpan",
       "name": "",
       "class": "",
       "value": "",
@@ -660,55 +324,7 @@
     },
     {
       "tag": "SPAN",
-      "id": "HELP_vehicleVin",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "FONT",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "IP Address",
-      "parent": ""
-    },
-    {
-      "tag": "B",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "IP Address",
-      "parent": ""
-    },
-    {
-      "tag": "FONT",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Vendor Lead Code",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "field_content_ipAddress",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "ipAddress",
-      "name": "ipAddress",
-      "class": "",
-      "value": "",
-      "parent": "field_content_ipAddress"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_ipAddress",
+      "id": "WebFormSpanTwo",
       "name": "",
       "class": "",
       "value": "",
@@ -716,39 +332,15 @@
     },
     {
       "tag": "SPAN",
-      "id": "HELP_ipAddress",
+      "id": "ParkCounterSpan",
       "name": "",
       "class": "",
       "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "B",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Vendor Lead Code",
-      "parent": ""
+      "parent": "body_small_bold"
     },
     {
       "tag": "SPAN",
-      "id": "field_content_vendor_lead_code",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "vendor_lead_code",
-      "name": "vendor_lead_code",
-      "class": "",
-      "value": "",
-      "parent": "field_content_vendor_lead_code"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_vendor_lead_code",
+      "id": "ParkControl",
       "name": "",
       "class": "",
       "value": "",
@@ -756,55 +348,7 @@
     },
     {
       "tag": "SPAN",
-      "id": "HELP_vendor_lead_code",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "FONT",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Loan Balance",
-      "parent": ""
-    },
-    {
-      "tag": "B",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Loan Balance",
-      "parent": ""
-    },
-    {
-      "tag": "FONT",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Loan Monthly Cost \u00a0  \u00a0 \u00a0 \u00a0 \u00a0 Loan Term Length",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "field_content_loanbalance",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "loanbalance",
-      "name": "loanbalance",
-      "class": "",
-      "value": "25000",
-      "parent": "field_content_loanbalance"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_loanbalance",
+      "id": "ivrParkControl",
       "name": "",
       "class": "",
       "value": "",
@@ -812,39 +356,7 @@
     },
     {
       "tag": "SPAN",
-      "id": "HELP_loanbalance",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "B",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Loan Monthly Cost",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "field_content_monthlies",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "monthlies",
-      "name": "monthlies",
-      "class": "",
-      "value": "739",
-      "parent": "field_content_monthlies"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_monthlies",
+      "id": "XferControl",
       "name": "",
       "class": "",
       "value": "",
@@ -852,39 +364,7 @@
     },
     {
       "tag": "SPAN",
-      "id": "HELP_monthlies",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "B",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Loan Term Length",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "field_content_loanterm",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "loanterm",
-      "name": "loanterm",
-      "class": "",
-      "value": "36",
-      "parent": "field_content_loanterm"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_loanterm",
+      "id": "ReQueueCall",
       "name": "",
       "class": "",
       "value": "",
@@ -892,55 +372,7 @@
     },
     {
       "tag": "SPAN",
-      "id": "HELP_loanterm",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "FONT",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Origination Date",
-      "parent": ""
-    },
-    {
-      "tag": "B",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Origination Date",
-      "parent": ""
-    },
-    {
-      "tag": "FONT",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "APR Estimate",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "field_content_originationdate",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "originationdate",
-      "name": "originationdate",
-      "class": "",
-      "value": "8/11/2025",
-      "parent": "field_content_originationdate"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_originationdate",
+      "id": "SpacerSpanC",
       "name": "",
       "class": "",
       "value": "",
@@ -948,39 +380,7 @@
     },
     {
       "tag": "SPAN",
-      "id": "HELP_originationdate",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "B",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "APR Estimate",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "field_content_APR",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "APR",
-      "name": "APR",
-      "class": "",
-      "value": "4.08",
-      "parent": "field_content_APR"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_APR",
+      "id": "HangupControl",
       "name": "",
       "class": "",
       "value": "",
@@ -988,215 +388,7 @@
     },
     {
       "tag": "SPAN",
-      "id": "HELP_APR",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "FONT",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Date of Birth",
-      "parent": ""
-    },
-    {
-      "tag": "B",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Date of Birth",
-      "parent": ""
-    },
-    {
-      "tag": "FONT",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "ID NUMBER",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "field_content_DOB",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "DOB",
-      "name": "DOB",
-      "class": "",
-      "value": "3/15/1984",
-      "parent": "field_content_DOB"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_DOB",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "HELP_DOB",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "B",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "ID NUMBER",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "field_content_ID",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "ID",
-      "name": "ID",
-      "class": "",
-      "value": "",
-      "parent": "field_content_ID"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_ID",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "HELP_ID",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "field_content_vendorid",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "vendorid",
-      "name": "vendorid",
-      "class": "",
-      "value": "",
-      "parent": "field_content_vendorid"
-    },
-    {
-      "tag": "FONT",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Close Date",
-      "parent": ""
-    },
-    {
-      "tag": "B",
-      "id": "",
-      "name": "",
-      "class": "",
-      "value": "Close Date",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "field_content_CloseDate",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "CloseDate",
-      "name": "CloseDate",
-      "class": "",
-      "value": "",
-      "parent": "field_content_CloseDate"
-    },
-    {
-      "tag": "SPAN",
-      "id": "P_HELP_CloseDate",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "HELP_CloseDate",
-      "name": "",
-      "class": "",
-      "value": "",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "custom_required",
-      "name": "custom_required",
-      "class": "",
-      "value": "|",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "custom_required_check",
-      "name": "custom_required_check",
-      "class": "",
-      "value": "|",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "custom_required_radio",
-      "name": "custom_required_radio",
-      "class": "",
-      "value": "|",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "custom_required_select",
-      "name": "custom_required_select",
-      "class": "",
-      "value": "|",
-      "parent": ""
-    },
-    {
-      "tag": "INPUT",
-      "id": "custom_required_multi",
-      "name": "custom_required_multi",
-      "class": "",
-      "value": "|",
-      "parent": ""
-    },
-    {
-      "tag": "SPAN",
-      "id": "debugbottomspan2",
+      "id": "SpacerSpanD",
       "name": "",
       "class": "",
       "value": "",
@@ -1204,20 +396,4260 @@
     },
     {
       "tag": "DIV",
-      "id": "oam-debug-indicator",
+      "id": "SendDTMFdiv",
       "name": "",
-      "class": "",
-      "value": "\ud83d\udd0c OAM Bridge: UNKNOWN",
+      "class": "text_input",
+      "value": "",
       "parent": ""
     },
     {
-      "tag": "B",
-      "id": "",
+      "tag": "SPAN",
+      "id": "SendDTMF",
       "name": "",
       "class": "",
-      "value": "UNKNOWN",
-      "parent": "oam-debug-indicator"
+      "value": "",
+      "parent": "SendDTMFdiv"
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "name": "conf_dtmf",
+      "class": "cust_form",
+      "value": "",
+      "parent": "SendDTMF"
+    },
+    {
+      "tag": "INPUT",
+      "id": "lead_id",
+      "name": "lead_id",
+      "class": "",
+      "value": "18820232",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "list_id",
+      "name": "list_id",
+      "class": "",
+      "value": "1550",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "entry_list_id",
+      "name": "entry_list_id",
+      "class": "",
+      "value": "1545",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "list_name",
+      "name": "list_name",
+      "class": "",
+      "value": "SAC EXP APPEND 2.4.26 split 4",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "list_description",
+      "name": "list_description",
+      "class": "",
+      "value": "SAC EXP APPEND 2.4.26",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "called_count",
+      "name": "called_count",
+      "class": "",
+      "value": "1",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "rank",
+      "name": "rank",
+      "class": "",
+      "value": "0",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "owner",
+      "name": "owner",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "gmt_offset_now",
+      "name": "gmt_offset_now",
+      "class": "",
+      "value": "-6.00",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "gender",
+      "name": "gender",
+      "class": "",
+      "value": "U",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "date_of_birth",
+      "name": "date_of_birth",
+      "class": "",
+      "value": "0000-00-00",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "country_code",
+      "name": "country_code",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "uniqueid",
+      "name": "uniqueid",
+      "class": "",
+      "value": "1770333077.194324",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "callserverip",
+      "name": "callserverip",
+      "class": "",
+      "value": "192.168.1.61",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "SecondS",
+      "name": "SecondS",
+      "class": "",
+      "value": "51",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "email_row_id",
+      "name": "email_row_id",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "chat_id",
+      "name": "chat_id",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "customer_chat_id",
+      "name": "customer_chat_id",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "MainPanelCustInfo",
+      "name": "",
+      "class": "text_input",
+      "value": "Customer Time: FEB 05 5:12:35 PM \u00a0 \u00a0 Channel: SIP/",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "custdatetime",
+      "name": "",
+      "class": "log_title",
+      "value": "FEB 05 5:12:35 PM",
+      "parent": "body_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "callchannel",
+      "name": "",
+      "class": "cust_form",
+      "value": "SIP/OUTBOUND-0000d7c9",
+      "parent": "body_text"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "Customer Information:",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "CusTInfOSpaN",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "Title:",
+      "parent": ""
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "First: \u00a0 MI: \u00a0 Last :",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "title",
+      "name": "title",
+      "class": "cust_form",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "first_name",
+      "name": "first_name",
+      "class": "cust_form",
+      "value": "AMERICA",
+      "parent": "body_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "middle_initial",
+      "name": "middle_initial",
+      "class": "cust_form",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "last_name",
+      "name": "last_name",
+      "class": "cust_form",
+      "value": "GARZA",
+      "parent": "body_text"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "Address1:",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "address1",
+      "name": "address1",
+      "class": "cust_form",
+      "value": "1705 W MILE 2 RD",
+      "parent": "body_text"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "Address2:",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "address2",
+      "name": "address2",
+      "class": "cust_form",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "Address3:",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "address3",
+      "name": "address3",
+      "class": "cust_form",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "City:",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "city",
+      "name": "city",
+      "class": "cust_form",
+      "value": "MISSION",
+      "parent": "body_text"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "State:",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "state",
+      "name": "state",
+      "class": "cust_form",
+      "value": "TX",
+      "parent": "body_text"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "PostCode:",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "postal_code",
+      "name": "postal_code",
+      "class": "cust_form",
+      "value": "78574",
+      "parent": "body_text"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "Province:",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "province",
+      "name": "province",
+      "class": "cust_form",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "Vendor ID:",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "vendor_lead_code",
+      "name": "vendor_lead_code",
+      "class": "cust_form",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "Gender:",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "GENDERhideFORie",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "Phone:",
+      "parent": ""
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "9568778080",
+      "parent": ""
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "9568778080",
+      "parent": "body_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "phone_numberDISP",
+      "name": "",
+      "class": "",
+      "value": "9568778080",
+      "parent": "body_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "phone_number",
+      "name": "phone_number",
+      "class": "",
+      "value": "9568778080",
+      "parent": "body_text"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "DialCode:",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "phone_code",
+      "name": "phone_code",
+      "class": "cust_form",
+      "value": "1",
+      "parent": "body_text"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "Alt. Phone:",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "alt_phone",
+      "name": "alt_phone",
+      "class": "cust_form",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "Show:",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "security_phrase",
+      "name": "security_phrase",
+      "class": "cust_form",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "Email:",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "email",
+      "name": "email",
+      "class": "cust_form",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "Comments:",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "viewcommentsdisplay",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "ViewCommentButton",
+      "name": "",
+      "class": "",
+      "value": "0",
+      "parent": "viewcommentsdisplay"
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "comments",
+      "name": "comments",
+      "class": "cust_form_text",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "call_notes",
+      "name": "call_notes",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "CallNotesButtons",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "required_fields",
+      "name": "required_fields",
+      "class": "",
+      "value": "|",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "BannerPanel",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "debugbottomspan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "DiaLlOgButtonspan",
+      "name": "",
+      "class": "",
+      "value": "MANUAL DIAL\u00a0 \u00a0 FAST DIAL \u00a0 \u00a0 VIEW CALL LOG",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "ManuaLDiaLButtons",
+      "name": "",
+      "class": "",
+      "value": "MANUAL DIAL\u00a0 \u00a0 FAST DIAL",
+      "parent": "DiaLlOgButtonspan"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "MANUAL DIAL\u00a0 \u00a0 FAST DIAL",
+      "parent": "ManuaLDiaLButtons"
+    },
+    {
+      "tag": "SPAN",
+      "id": "MDstatusSpan",
+      "name": "",
+      "class": "",
+      "value": "MANUAL DIAL",
+      "parent": "body_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CallLogButtons",
+      "name": "",
+      "class": "",
+      "value": "VIEW CALL LOG",
+      "parent": "DiaLlOgButtonspan"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "VIEW CALL LOG",
+      "parent": "CallLogButtons"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CallLogLinkSpan",
+      "name": "",
+      "class": "",
+      "value": "VIEW CALL LOG",
+      "parent": "body_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "AgentTimeSpan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "PauseCodeButtons",
+      "name": "",
+      "class": "",
+      "value": "ENTER A PAUSE CODE",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "ENTER A PAUSE CODE",
+      "parent": "PauseCodeButtons"
+    },
+    {
+      "tag": "SPAN",
+      "id": "PauseCodeLinkSpan",
+      "name": "",
+      "class": "",
+      "value": "ENTER A PAUSE CODE",
+      "parent": "body_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "MaiNfooterspan",
+      "name": "",
+      "class": "",
+      "value": "VERSION: 2.14-719c \u00a0 BUILD: 251124-0936 \u00a0 \u00a0 Server",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "blind_monitor_notice_span",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "MaiNfooterspan"
+    },
+    {
+      "tag": "SPAN",
+      "id": "blind_monitor_notice_span_contents",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_small",
+      "value": "Show conference call channel information",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "busycallsdisplay",
+      "name": "",
+      "class": "",
+      "value": "Show conference call channel information",
+      "parent": "body_small"
+    },
+    {
+      "tag": "SPAN",
+      "id": "outboundcallsspan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "AgentAlertSpan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "body_small"
+    },
+    {
+      "tag": "SPAN",
+      "id": "SecondSspan",
+      "name": "",
+      "class": "",
+      "value": "seconds: 51",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "seconds: 51",
+      "parent": "SecondSspan"
+    },
+    {
+      "tag": "SPAN",
+      "id": "SecondSDISP",
+      "name": "",
+      "class": "",
+      "value": "51",
+      "parent": "body_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "VolumeControlSpan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "VolumeUpSpan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "VolumeControlSpan"
+    },
+    {
+      "tag": "SPAN",
+      "id": "VolumeDownSpan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "VolumeControlSpan"
+    },
+    {
+      "tag": "SPAN",
+      "id": "AgentStatusSpan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "AgentStatusStatus",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "AgentStatusDiaLs",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "AgentMuteANDPreseTDiaL",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "callsinqueuedisplay",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "callsinqueuelist",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "callsinqueuelink",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "body_small"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CallbacksButtons",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CBstatusSpan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "OtherTabCommentsSpan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "INPUT",
+      "id": "other_tab_comments",
+      "name": "other_tab_comments",
+      "class": "",
+      "value": "",
+      "parent": "OtherTabCommentsSpan"
+    },
+    {
+      "tag": "SPAN",
+      "id": "AgentViewSpan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "AgentViewStatus",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "webphoneSpan",
+      "name": "",
+      "class": "",
+      "value": "Web Phone:",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_text",
+      "value": "Web Phone:",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "webphonecontent",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "AgentViewLinkSpan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "AgentViewLink",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "body_small"
+    },
+    {
+      "tag": "SPAN",
+      "id": "webphoneLinkSpan",
+      "name": "",
+      "class": "",
+      "value": "WebPhone View -",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_small",
+      "value": "WebPhone View -",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "webphoneLink",
+      "name": "",
+      "class": "",
+      "value": "WebPhone View -",
+      "parent": "body_small"
+    },
+    {
+      "tag": "SPAN",
+      "id": "dialableleadsspan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "body_small"
+    },
+    {
+      "tag": "SPAN",
+      "id": "AgentMuteSpan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "MainCommit",
+      "name": "",
+      "class": "",
+      "value": "commit",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_small",
+      "value": "commit",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "ScriptPanel",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "DIV",
+      "id": "ScriptContents",
+      "name": "",
+      "class": "noscroll_script",
+      "value": "",
+      "parent": "sb_text"
+    },
+    {
+      "tag": "DIV",
+      "id": "NewScriptContents",
+      "name": "",
+      "class": "scroll_script",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "ScriptRefresH",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "Script2Panel",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "DIV",
+      "id": "Script2Contents",
+      "name": "",
+      "class": "noscroll_script",
+      "value": "",
+      "parent": "sb_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "Script2RefresH",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "FormPanel",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "DIV",
+      "id": "FormContents",
+      "name": "",
+      "class": "noscroll_form",
+      "value": "",
+      "parent": "sb_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "EmailPanel",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "DIV",
+      "id": "EmailContents",
+      "name": "",
+      "class": "noscroll_form",
+      "value": "",
+      "parent": "sb_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CustomerChatPanel",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "DIV",
+      "id": "ChatContents",
+      "name": "",
+      "class": "noscroll_form",
+      "value": "",
+      "parent": "sb_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "InternalChatPanel",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "DIV",
+      "id": "InternalChatContents",
+      "name": "",
+      "class": "noscroll_form",
+      "value": "",
+      "parent": "sb_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "FormRefresH",
+      "name": "",
+      "class": "",
+      "value": "reset form",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_small",
+      "value": "reset form",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "EmailRefresH",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "HotKeyActionBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "HotKeyDispo",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sd_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "HKWrapupTimer",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "HKWrapupBypass",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "HKWrapupMessage",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "HotKeyEntriesBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "HotKeyBoxA",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sk_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "HotKeyBoxB",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sk_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "HotKeyBoxC",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sk_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "TransferMain",
+      "name": "",
+      "class": "",
+      "value": "BlindSpanishXfer - Blind Spanish Xfer\n  \u00a0 \u00a0\t \u00a0 \n \u00a0",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "TransferMaindiv",
+      "name": "",
+      "class": "text_input",
+      "value": "BlindSpanishXfer - Blind Spanish Xfer\n  \u00a0 \u00a0\t \u00a0 \n \u00a0",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "XfeRDiaLGrouPSelecteD",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "XfeRCID",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "XfeRGrouPLisT",
+      "name": "",
+      "class": "",
+      "value": "BlindSpanishXfer - Blind Spanish Xfer",
+      "parent": ""
+    },
+    {
+      "tag": "SELECT",
+      "id": "XfeRGrouP",
+      "name": "XfeRGrouP",
+      "class": "cust_form",
+      "value": "BlindSpanishXfer",
+      "parent": "XfeRGrouPLisT"
+    },
+    {
+      "tag": "SPAN",
+      "id": "LocalCloser",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "HangupXferLine",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "ParkXferLine",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "xferlength",
+      "name": "xferlength",
+      "class": "cust_form",
+      "value": "1",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "xferchannel",
+      "name": "xferchannel",
+      "class": "cust_form",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "consultative_checkbox",
+      "name": "",
+      "class": "",
+      "value": "CONSULTATIVE",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "consultativexfer",
+      "name": "consultativexfer",
+      "class": "",
+      "value": "0",
+      "parent": "consultative_checkbox"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_tiny",
+      "value": "CONSULTATIVE",
+      "parent": "consultative_checkbox"
+    },
+    {
+      "tag": "SPAN",
+      "id": "HangupBothLines",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "xfernumber",
+      "name": "xfernumber",
+      "class": "cust_form",
+      "value": "9995554443",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "agentdirectlink",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "xferuniqueid",
+      "name": "xferuniqueid",
+      "class": "",
+      "value": "1770331762.191925",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "xfername",
+      "name": "xfername",
+      "class": "",
+      "value": "D1",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "xfernumhidden",
+      "name": "xfernumhidden",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "dialoverride_checkbox",
+      "name": "",
+      "class": "",
+      "value": "DIAL OVERRIDE",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "xferoverride",
+      "name": "xferoverride",
+      "class": "",
+      "value": "0",
+      "parent": "dialoverride_checkbox"
+    },
+    {
+      "tag": "FONT",
+      "id": "",
+      "name": "",
+      "class": "body_tiny",
+      "value": "DIAL OVERRIDE",
+      "parent": "dialoverride_checkbox"
+    },
+    {
+      "tag": "SPAN",
+      "id": "Leave3WayCall",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "DialBlindTransfer",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "DialWithCustomer",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "ParkCustomerDial",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "PresetPullDown",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "DialBlindVMail",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "AgentXferViewSpan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "AgentXferViewSelect",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "EAcommentsBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "EAcommentsBoxC",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sk_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "EAcommentsBoxB",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sk_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "EAcommentsBoxA",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sk_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "EAcommentsBoxD",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sk_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "EAcommentsMinBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "NoneInSessionBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "NoneInSessionID",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sd_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "NoneInSessionLink",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sd_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CustomerGoneBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CustomerGoneChanneL",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sd_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "WrapupBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "WrapupTimer",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sd_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "WrapupMessage",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "WrapupBypass",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "FSCREENWrapupBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "FSCREENWrapupMessage",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "TimerSpan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "TimerContentSpan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "AgenTDisablEBoX",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "SysteMDisablEBoX",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "LogouTBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "LogouTProcess",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "LogouTBoxLink",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "DispoButtonHideA",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "DispoButtonHideB",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "DispoButtonHideC",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "DispoSelectBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "DispoSelectPhonE",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "DispoSelectHAspan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "DispoSelectMaxMin",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "Dispo3wayMessage",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "DispoManualQueueMessage",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "PerCallNotesContent",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "call_notes_dispo",
+      "name": "call_notes_dispo",
+      "class": "",
+      "value": "",
+      "parent": "PerCallNotesContent"
+    },
+    {
+      "tag": "SPAN",
+      "id": "DispoCommentsContent",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "dispo_comments",
+      "name": "dispo_comments",
+      "class": "",
+      "value": "",
+      "parent": "DispoCommentsContent"
+    },
+    {
+      "tag": "SPAN",
+      "id": "DispoSelectContent",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "DispoSelectA",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "log_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "DispoSelectB",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "log_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "DispoSelectC",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "log_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "DispoSelection",
+      "name": "DispoSelection",
+      "class": "",
+      "value": "DAIR",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "DispoSelectStop",
+      "name": "DispoSelectStop",
+      "class": "",
+      "value": "0",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CallBackSelectBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CallBackDatE",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "CallBackDatESelectioN",
+      "name": "CallBackDatESelectioN",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "CallBackTimESelectioN",
+      "name": "CallBackTimESelectioN",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "CallBackDatEPrinT",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "CallBackTimEPrinT",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SELECT",
+      "id": "CBT_hour",
+      "name": "CBT_hour",
+      "class": "",
+      "value": "01",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SELECT",
+      "id": "CBT_minute",
+      "name": "CBT_minute",
+      "class": "",
+      "value": "00",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SELECT",
+      "id": "CBT_ampm",
+      "name": "CBT_ampm",
+      "class": "",
+      "value": "PM",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CallBackTimezone",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "CallBackCommenTsField",
+      "name": "CallBackCommenTsField",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CBCommentsContent",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "cbcomment_comments",
+      "name": "cbcomment_comments",
+      "class": "",
+      "value": "",
+      "parent": "CBCommentsContent"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CallBackDateContent",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "SBC_timezone_span",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "ViewCommentsBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "ViewCommentsShowHide",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sk_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "audit_comments",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "audit_comments_button",
+      "name": "audit_comments_button",
+      "class": "cust_form_text",
+      "value": "0",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "CBcommentsBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CBcommentsBoxA",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sk_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CBcommentsBoxB",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sk_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CBcommentsBoxC",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sk_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CBcommentsBoxD",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sk_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "SCForceDialBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "SCForceDialSpan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "CallBacKsLisTBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "DIV",
+      "id": "CallBacKsLisT",
+      "name": "",
+      "class": "scroll_callback_auto",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "NeWManuaLDiaLBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "INPUT",
+      "id": "MDDiaLCodE",
+      "name": "MDDiaLCodE",
+      "class": "cust_form",
+      "value": "1",
+      "parent": "body_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "MDPhonENumbeR",
+      "name": "MDPhonENumbeR",
+      "class": "cust_form",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "MDPhonENumbeRHiddeN",
+      "name": "MDPhonENumbeRHiddeN",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "MDLeadID",
+      "name": "MDLeadID",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "MDType",
+      "name": "MDType",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "MDLeadIDEntry",
+      "name": "MDLeadIDEntry",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "LeadLookuP",
+      "name": "LeadLookuP",
+      "class": "",
+      "value": "0",
+      "parent": "body_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "ManuaLDiaLGrouPSelecteD",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "ManuaLDiaLGrouP",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "ManuaLDiaLInGrouPSelecteD",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "ManuaLDiaLInGrouP",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "NoDiaLSelecteD",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "MDDiaLOverridE",
+      "name": "MDDiaLOverridE",
+      "class": "cust_form",
+      "value": "",
+      "parent": "body_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CloserSelectBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CloserSelectContent",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "CloserSelectList",
+      "name": "CloserSelectList",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "TerritorySelectBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "TerritorySelectContent",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "TerritorySelectList",
+      "name": "TerritorySelectList",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "NothingBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "DiaLLeaDPrevieWHide",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "NothingBox"
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "name": "LeadPreview",
+      "class": "",
+      "value": "0",
+      "parent": "preview_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "DiaLDiaLAltPhonEHide",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "NothingBox"
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "name": "DiaLAltPhonE",
+      "class": "",
+      "value": "0",
+      "parent": "preview_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "CallBackOnlyMe",
+      "name": "CallBackOnlyMe",
+      "class": "",
+      "value": "0",
+      "parent": "NothingBox"
+    },
+    {
+      "tag": "INPUT",
+      "id": "CloserSelectBlended",
+      "name": "CloserSelectBlended",
+      "class": "",
+      "value": "0",
+      "parent": "NothingBox"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CalLLoGDisplaYBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "DIV",
+      "id": "CallLogSpan",
+      "name": "",
+      "class": "scroll_calllog",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "AgentTimeDisplayBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "INPUT",
+      "id": "ATstart_date",
+      "name": "ATstart_date",
+      "class": "",
+      "value": "2026-02-05",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "ATend_date",
+      "name": "ATend_date",
+      "class": "",
+      "value": "2026-02-05",
+      "parent": ""
+    },
+    {
+      "tag": "DIV",
+      "id": "AgentTimeDisplaySpan",
+      "name": "",
+      "class": "scroll_calllog",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "SearcHContactsDisplaYBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "INPUT",
+      "id": "contacts_phone_number",
+      "name": "contacts_phone_number",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "contacts_first_name",
+      "name": "contacts_first_name",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "contacts_last_name",
+      "name": "contacts_last_name",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "contacts_bu_name",
+      "name": "contacts_bu_name",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "contacts_department",
+      "name": "contacts_department",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "contacts_group_name",
+      "name": "contacts_group_name",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "contacts_job_title",
+      "name": "contacts_job_title",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "contacts_location",
+      "name": "contacts_location",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "SearcHResultSContactsBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "DIV",
+      "id": "SearcHResultSContactsSpan",
+      "name": "",
+      "class": "scroll_calllog",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "SearcHForMDisplaYBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "INPUT",
+      "id": "search_phone_number",
+      "name": "search_phone_number",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "search_main_phone",
+      "name": "search_main_phone",
+      "class": "",
+      "value": "0",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "search_alt_phone",
+      "name": "search_alt_phone",
+      "class": "",
+      "value": "0",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "search_addr3_phone",
+      "name": "search_addr3_phone",
+      "class": "",
+      "value": "0",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "search_lead_id",
+      "name": "search_lead_id",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "search_vendor_lead_code",
+      "name": "search_vendor_lead_code",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "search_first_name",
+      "name": "search_first_name",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "search_last_name",
+      "name": "search_last_name",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "search_city",
+      "name": "search_city",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "search_state",
+      "name": "search_state",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "search_postal_code",
+      "name": "search_postal_code",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "SearcHResultSDisplaYBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "DIV",
+      "id": "SearcHResultSSpan",
+      "name": "",
+      "class": "scroll_calllog",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "CalLNotesDisplaYBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "DIV",
+      "id": "CallNotesSpan",
+      "name": "",
+      "class": "scroll_calllog",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "LeaDInfOBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "LeaDInfOSpan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "PauseCodeSelectBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "PauseCodeSelectContent",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "PauseCodeSelectA",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "log_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "PauseCodeSelectB",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "log_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "PauseCodeSelection",
+      "name": "PauseCodeSelection",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "PauseCodeMgrAprBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "PauseCodeMgrAprContent",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "PauseCodeMgrAprSelection",
+      "name": "PauseCodeMgrAprSelection",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "MgrApr_user",
+      "name": "MgrApr_user",
+      "class": "cust_form",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "MgrApr_pass",
+      "name": "MgrApr_pass",
+      "class": "cust_form",
+      "value": "opentransfer247",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "PresetsSelectBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "PresetsSelectBoxContent",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "PresetSelection",
+      "name": "PresetSelection",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "VMMessageSelectBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "VMMessageSelectBoxContent",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "VMMessageSelection",
+      "name": "VMMessageSelection",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "GroupAliasSelectBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "GroupAliasSelectContent",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "GroupAliasSelection",
+      "name": "GroupAliasSelection",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "DiaLInGrouPSelectBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "DiaLInGrouPSelectContent",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "DiaLInGrouPSelection",
+      "name": "DiaLInGrouPSelection",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "ScriptTopBGspan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "ManualValidateBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "ManualValidateContent",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "ManualValidateNumber",
+      "name": "ManualValidateNumber",
+      "class": "",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "INPUT",
+      "id": "ManualValidateEntry",
+      "name": "ManualValidateEntry",
+      "class": "cust_form",
+      "value": "",
+      "parent": "sh_text"
+    },
+    {
+      "tag": "SPAN",
+      "id": "blind_monitor_alert_span",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "blind_monitor_alert_span_contents",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "SPAN",
+      "id": "DeactivateDOlDSessioNSpan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "InvalidOpenerSpan",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "DIV",
+      "id": "HolidayDisplayDiv",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "GENDERhideFORieALT",
+      "name": "",
+      "class": "",
+      "value": "U - Undefined\nM - Male\nF - Female",
+      "parent": "vicidial_form"
+    },
+    {
+      "tag": "SELECT",
+      "id": "gender_list",
+      "name": "gender_list",
+      "class": "cust_form",
+      "value": "U",
+      "parent": "GENDERhideFORieALT"
+    },
+    {
+      "tag": "SPAN",
+      "id": "NothingBox2",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "inert_form"
+    },
+    {
+      "tag": "INPUT",
+      "id": "inert_button",
+      "name": "inert_button",
+      "class": "",
+      "value": "0",
+      "parent": "NothingBox2"
+    },
+    {
+      "tag": "SPAN",
+      "id": "AlertBox",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "alert_form"
+    },
+    {
+      "tag": "SPAN",
+      "id": "AlertBoxContent",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "DIV",
+      "id": "oc-root",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
+    },
+    {
+      "tag": "DIV",
+      "id": "oc-active-sub",
+      "name": "",
+      "class": "oc-title-sub",
+      "value": "Overlay \u2022 AW_JOE \u2022 Global \u2022 Hotkeys: Alt+O toggle",
+      "parent": "oc-title"
+    },
+    {
+      "tag": "SELECT",
+      "id": "oc-dept",
+      "name": "",
+      "class": "oc-dept",
+      "value": "AW_JOE",
+      "parent": "oc-head-actions"
+    },
+    {
+      "tag": "SELECT",
+      "id": "oc-subteam",
+      "name": "",
+      "class": "oc-dept",
+      "value": "Sub-team\n              AW Juan\n              AW Ca",
+      "parent": "oc-head-actions"
+    },
+    {
+      "tag": "DIV",
+      "id": "oc-body",
+      "name": "",
+      "class": "oc-body",
+      "value": "DO NOT TRANSFER WITHOUT A VERBAL COMMITMENT!\n\n    ",
+      "parent": "oc-card oc-hidden"
+    },
+    {
+      "tag": "DIV",
+      "id": "oc-reminder",
+      "name": "",
+      "class": "oc-reminder",
+      "value": "DO NOT TRANSFER WITHOUT A VERBAL COMMITMENT!",
+      "parent": "oc-body"
+    },
+    {
+      "tag": "INPUT",
+      "id": "oc-agent",
+      "name": "",
+      "class": "oc-input",
+      "value": "Jhon",
+      "parent": "oc-row"
+    },
+    {
+      "tag": "INPUT",
+      "id": "oc-client",
+      "name": "",
+      "class": "oc-input",
+      "value": "AMERICA GARZA",
+      "parent": "oc-row"
+    },
+    {
+      "tag": "INPUT",
+      "id": "oc-month",
+      "name": "",
+      "class": "oc-input",
+      "value": "January",
+      "parent": "oc-row"
+    },
+    {
+      "tag": "INPUT",
+      "id": "oc-year",
+      "name": "",
+      "class": "oc-input",
+      "value": "2023",
+      "parent": "oc-row"
+    },
+    {
+      "tag": "INPUT",
+      "id": "oc-payment",
+      "name": "",
+      "class": "oc-input",
+      "value": "724",
+      "parent": "oc-row"
+    },
+    {
+      "tag": "INPUT",
+      "id": "oc-loan-amount",
+      "name": "",
+      "class": "oc-input",
+      "value": "",
+      "parent": "oc-loan-row"
+    },
+    {
+      "tag": "DIV",
+      "id": "oc-hw-panel",
+      "name": "",
+      "class": "oc-section oc-hw-panel",
+      "value": "Home Warranty Lead",
+      "parent": "oc-body"
+    },
+    {
+      "tag": "DIV",
+      "id": "oc-hw-fields",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": "oc-hw-panel"
+    },
+    {
+      "tag": "DIV",
+      "id": "oc-script",
+      "name": "",
+      "class": "oc-script",
+      "value": "Hi, AMERICA GARZA, this is Jhon with Vehicle Servi",
+      "parent": "oc-section"
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "oc-editor",
+      "name": "",
+      "class": "oc-editor",
+      "value": "",
+      "parent": "oc-section"
+    },
+    {
+      "tag": "DIV",
+      "id": "oc-editor-actions",
+      "name": "",
+      "class": "oc-editor-actions",
+      "value": "Save\n              Reset\n              Cancel",
+      "parent": "oc-section"
+    },
+    {
+      "tag": "DIV",
+      "id": "oc-reply",
+      "name": "",
+      "class": "oc-reply",
+      "value": "",
+      "parent": "oc-section oc-reply-section"
+    },
+    {
+      "tag": "DIV",
+      "id": "oc-status",
+      "name": "",
+      "class": "oc-footnote",
+      "value": "",
+      "parent": "oc-footer"
+    },
+    {
+      "tag": "DIV",
+      "id": "MAXAI_SNACKBAR_CONTAINER",
+      "name": "",
+      "class": "",
+      "value": "",
+      "parent": ""
     }
   ],
-  "frames": []
+  "frames": [
+    {
+      "error": "Access Denied (Cross-Origin)"
+    },
+    {
+      "url": "https://alwaysbeclosing.ai/agc/vdc_form_display.php?lead_id=18820232&list_id=1545&user=2143&pass=opentransfer247&campaign=OPENERS3&server_ip=192.168.1.157&session_id=&uniqueid=1770333077.194324&stage=DISPLAY&campaign=OPENERS3&phone_login=2143e&original_phone_login=2143&phone_pass=opentransfer247&fronter=5077&closer=2143&group=BlindSpanishXfer&channel_group=BlindSpanishXfer&SQLdate=2026-02-05%2018:11:43&epoch=1770333104&customer_zap_channel=SIP/OUTBOUND-0000d7c9&customer_server_ip=192.168.1.61&server_ip=192.168.1.157&SIPexten=2143&session_id=8600085&phone=9568778080&parked_by=18820232&dispo=&dialed_number=9568778080&dialed_label=MAIN&camp_script=&in_script=&script_width=600&script_height=582&fullname=COL%20-%20LUIS%20ARAUJO&agent_email=&recording_filename=&recording_id=&user_custom_one=&user_custom_two=&user_custom_three=&user_custom_four=&user_custom_five=&camp_custom_one=&camp_custom_two=&camp_custom_three=&camp_custom_four=&camp_custom_five=&did_id=&did_extension=&did_pattern=&did_description=&closecallid=418426&xfercallid=187161&agent_log_id=7361731&call_id=Y2051511430018820232&user_group=OpenersCO&called_count=1&did_custom_one=&did_custom_two=&did_custom_three=&did_custom_four=&did_custom_five=&ig_custom_one=&ig_custom_two=&ig_custom_three=&ig_custom_four=&ig_custom_five=&web_vars=&preset_number_a=9995554443&preset_number_b=&preset_number_c=&preset_number_d=&preset_number_e=&preset_dtmf_a=&preset_dtmf_b=&hide_gender=0",
+      "depth": 1,
+      "inputs": [
+        {
+          "tag": "INPUT",
+          "id": "lead_id",
+          "name": "lead_id",
+          "class": "",
+          "value": "18820232",
+          "parent": "form_custom_fields"
+        },
+        {
+          "tag": "INPUT",
+          "id": "list_id",
+          "name": "list_id",
+          "class": "",
+          "value": "1545",
+          "parent": "form_custom_fields"
+        },
+        {
+          "tag": "INPUT",
+          "id": "new_list_id",
+          "name": "new_list_id",
+          "class": "",
+          "value": "",
+          "parent": "form_custom_fields"
+        },
+        {
+          "tag": "INPUT",
+          "id": "button_action",
+          "name": "button_action",
+          "class": "",
+          "value": "",
+          "parent": "form_custom_fields"
+        },
+        {
+          "tag": "INPUT",
+          "id": "user",
+          "name": "user",
+          "class": "",
+          "value": "2143",
+          "parent": "form_custom_fields"
+        },
+        {
+          "tag": "INPUT",
+          "id": "pass",
+          "name": "pass",
+          "class": "",
+          "value": "opentransfer247",
+          "parent": "form_custom_fields"
+        },
+        {
+          "tag": "INPUT",
+          "id": "call_id",
+          "name": "call_id",
+          "class": "",
+          "value": "Y2051511430018820232",
+          "parent": "form_custom_fields"
+        },
+        {
+          "tag": "INPUT",
+          "id": "agent_log_id",
+          "name": "agent_log_id",
+          "class": "",
+          "value": "7361731",
+          "parent": "form_custom_fields"
+        },
+        {
+          "tag": "INPUT",
+          "id": "campaign",
+          "name": "campaign",
+          "class": "",
+          "value": "OPENERS3",
+          "parent": "form_custom_fields"
+        },
+        {
+          "tag": "INPUT",
+          "id": "user_group",
+          "name": "user_group",
+          "class": "",
+          "value": "OpenersCO",
+          "parent": "form_custom_fields"
+        },
+        {
+          "tag": "INPUT",
+          "id": "uniqueid",
+          "name": "uniqueid",
+          "class": "",
+          "value": "1770333077.194324",
+          "parent": "form_custom_fields"
+        },
+        {
+          "tag": "INPUT",
+          "id": "orig_URL",
+          "name": "orig_URL",
+          "class": "",
+          "value": "https://alwaysbeclosing.ai/agc/vdc_form_display.ph",
+          "parent": "form_custom_fields"
+        },
+        {
+          "tag": "INPUT",
+          "id": "stage",
+          "name": "stage",
+          "class": "",
+          "value": "SUBMIT",
+          "parent": "form_custom_fields"
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "First Name",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "First Name",
+          "parent": ""
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Last Name",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_first_name",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "first_name",
+          "name": "first_name",
+          "class": "",
+          "value": "AMERICA",
+          "parent": "field_content_first_name"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_first_name",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_first_name",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Last Name",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_last_name",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "last_name",
+          "name": "last_name",
+          "class": "",
+          "value": "GARZA",
+          "parent": "field_content_last_name"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_last_name",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_last_name",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Address",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Address",
+          "parent": ""
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "City \u00a0  \u00a0 \u00a0 \u00a0 \u00a0 State",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_address1",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "address1",
+          "name": "address1",
+          "class": "",
+          "value": "1705 W MILE 2 RD",
+          "parent": "field_content_address1"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_address1",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_address1",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "City",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_city",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "city",
+          "name": "city",
+          "class": "",
+          "value": "MISSION",
+          "parent": "field_content_city"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_city",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_city",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "State",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_state",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "state",
+          "name": "state",
+          "class": "",
+          "value": "TX",
+          "parent": "field_content_state"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_state",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_state",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Zip",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Zip",
+          "parent": ""
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Email",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_postal_code",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "postal_code",
+          "name": "postal_code",
+          "class": "",
+          "value": "78574",
+          "parent": "field_content_postal_code"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_postal_code",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_postal_code",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Email",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_email",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "email",
+          "name": "email",
+          "class": "",
+          "value": "",
+          "parent": "field_content_email"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_email",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_email",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Vehicle Year",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Vehicle Year",
+          "parent": ""
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Vehicle Make \u00a0  \u00a0 \u00a0 \u00a0 \u00a0 Vehicle Model",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_VehicleYear",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "VehicleYear",
+          "name": "VehicleYear",
+          "class": "",
+          "value": "",
+          "parent": "field_content_VehicleYear"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_VehicleYear",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_VehicleYear",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Vehicle Make",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_VehicleMake",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "VehicleMake",
+          "name": "VehicleMake",
+          "class": "",
+          "value": "",
+          "parent": "field_content_VehicleMake"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_VehicleMake",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_VehicleMake",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Vehicle Model",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_VehicleModel",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "VehicleModel",
+          "name": "VehicleModel",
+          "class": "",
+          "value": "",
+          "parent": "field_content_VehicleModel"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_VehicleModel",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_VehicleModel",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Odometer",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Odometer",
+          "parent": ""
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Vin",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_VehicleOdometer",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "VehicleOdometer",
+          "name": "VehicleOdometer",
+          "class": "",
+          "value": "",
+          "parent": "field_content_VehicleOdometer"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_VehicleOdometer",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_VehicleOdometer",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Vin",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_vehicleVin",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "vehicleVin",
+          "name": "vehicleVin",
+          "class": "",
+          "value": "",
+          "parent": "field_content_vehicleVin"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_vehicleVin",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_vehicleVin",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "IP Address",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "IP Address",
+          "parent": ""
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Vendor Lead Code",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_ipAddress",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "ipAddress",
+          "name": "ipAddress",
+          "class": "",
+          "value": "",
+          "parent": "field_content_ipAddress"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_ipAddress",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_ipAddress",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Vendor Lead Code",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_vendor_lead_code",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "vendor_lead_code",
+          "name": "vendor_lead_code",
+          "class": "",
+          "value": "",
+          "parent": "field_content_vendor_lead_code"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_vendor_lead_code",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_vendor_lead_code",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Loan Balance",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Loan Balance",
+          "parent": ""
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Loan Monthly Cost \u00a0  \u00a0 \u00a0 \u00a0 \u00a0 Loan Term Length",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_loanbalance",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "loanbalance",
+          "name": "loanbalance",
+          "class": "",
+          "value": "7851",
+          "parent": "field_content_loanbalance"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_loanbalance",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_loanbalance",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Loan Monthly Cost",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_monthlies",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "monthlies",
+          "name": "monthlies",
+          "class": "",
+          "value": "724",
+          "parent": "field_content_monthlies"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_monthlies",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_monthlies",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Loan Term Length",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_loanterm",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "loanterm",
+          "name": "loanterm",
+          "class": "",
+          "value": "72",
+          "parent": "field_content_loanterm"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_loanterm",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_loanterm",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Origination Date",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Origination Date",
+          "parent": ""
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "APR Estimate",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_originationdate",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "originationdate",
+          "name": "originationdate",
+          "class": "",
+          "value": "Nov 2023",
+          "parent": "field_content_originationdate"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_originationdate",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_originationdate",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "APR Estimate",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_APR",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "APR",
+          "name": "APR",
+          "class": "",
+          "value": "",
+          "parent": "field_content_APR"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_APR",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_APR",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Date of Birth",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Date of Birth",
+          "parent": ""
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "ID NUMBER",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_DOB",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "DOB",
+          "name": "DOB",
+          "class": "",
+          "value": "",
+          "parent": "field_content_DOB"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_DOB",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_DOB",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "ID NUMBER",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_ID",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "ID",
+          "name": "ID",
+          "class": "",
+          "value": "",
+          "parent": "field_content_ID"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_ID",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_ID",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_vendorid",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "vendorid",
+          "name": "vendorid",
+          "class": "",
+          "value": "",
+          "parent": "field_content_vendorid"
+        },
+        {
+          "tag": "FONT",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Close Date",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "Close Date",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "field_content_CloseDate",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "CloseDate",
+          "name": "CloseDate",
+          "class": "",
+          "value": "",
+          "parent": "field_content_CloseDate"
+        },
+        {
+          "tag": "SPAN",
+          "id": "P_HELP_CloseDate",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "HELP_CloseDate",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "custom_required",
+          "name": "custom_required",
+          "class": "",
+          "value": "|",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "custom_required_check",
+          "name": "custom_required_check",
+          "class": "",
+          "value": "|",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "custom_required_radio",
+          "name": "custom_required_radio",
+          "class": "",
+          "value": "|",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "custom_required_select",
+          "name": "custom_required_select",
+          "class": "",
+          "value": "|",
+          "parent": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "custom_required_multi",
+          "name": "custom_required_multi",
+          "class": "",
+          "value": "|",
+          "parent": ""
+        },
+        {
+          "tag": "SPAN",
+          "id": "debugbottomspan2",
+          "name": "",
+          "class": "",
+          "value": "",
+          "parent": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "oam-debug-indicator",
+          "name": "",
+          "class": "",
+          "value": "\ud83d\udd0c OAM: UNKNOWN | \ud83d\udce1 connected",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "UNKNOWN",
+          "parent": "oam-debug-indicator"
+        }
+      ],
+      "frames": []
+    },
+    {
+      "url": "https://alwaysbeclosing.ai/agc/vdc_email_display.php?lead_id=&email_row_id=&list_id=&user=2143&pass=opentransfer247&campaign=OPENERS3&server_ip=192.168.1.157&session_id=&uniqueid=&stage=DISPLAY&campaign=OPENERS3&phone_login=2143e&original_phone_login=2143&phone_pass=opentransfer247&fronter=&closer=2143&group=OPENERS3&channel_group=OPENERS3&SQLdate=2026-02-05%2018:11:39&epoch=1770333100&customer_zap_channel=&customer_server_ip=&server_ip=192.168.1.157&SIPexten=2143&session_id=8600085&phone=&parked_by=&dispo=&dialed_number=2673330045&dialed_label=MAIN&camp_script=&in_script=&script_width=600&script_height=582&fullname=COL%20-%20LUIS%20ARAUJO&agent_email=&recording_filename=&recording_id=&user_custom_one=&user_custom_two=&user_custom_three=&user_custom_four=&user_custom_five=&camp_custom_one=&camp_custom_two=&camp_custom_three=&camp_custom_four=&camp_custom_five=&did_id=&did_extension=&did_pattern=&did_description=&closecallid=&xfercallid=&agent_log_id=7361505&call_id=V2051511150018674112&user_group=OpenersCO&did_custom_one=&did_custom_two=&did_custom_three=&did_custom_four=&did_custom_five=&ig_custom_one=&ig_custom_two=&ig_custom_three=&ig_custom_four=&ig_custom_five=&web_vars=&preset_number_a=9995554443&preset_number_b=&preset_number_c=&preset_number_d=&preset_number_e=&preset_dtmf_a=&preset_dtmf_b=",
+      "depth": 1,
+      "inputs": [
+        {
+          "tag": "DIV",
+          "id": "oam-debug-indicator",
+          "name": "",
+          "class": "",
+          "value": "\ud83d\udd0c OAM: UNKNOWN | \ud83d\udce1 connected",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "UNKNOWN",
+          "parent": "oam-debug-indicator"
+        }
+      ],
+      "frames": []
+    },
+    {
+      "url": "https://alwaysbeclosing.ai/agc/vdc_chat_display.php?lead_id=&list_id=&user=2143&pass=opentransfer247&campaign=OPENERS3&chat_id=&dial_method=RATIO&clickmute=undefined&email_invite_lead_id=undefined&server_ip=192.168.1.157&session_id=&uniqueid=&stage=DISPLAY&campaign=OPENERS3&phone_login=2143e&original_phone_login=2143&phone_pass=opentransfer247&fronter=&closer=2143&group=OPENERS3&channel_group=OPENERS3&SQLdate=2026-02-05%2018:11:39&epoch=1770333100&customer_zap_channel=&customer_server_ip=&server_ip=192.168.1.157&SIPexten=2143&session_id=8600085&phone=&parked_by=&dispo=&dialed_number=2673330045&dialed_label=MAIN&camp_script=&in_script=&script_width=600&script_height=582&fullname=COL%20-%20LUIS%20ARAUJO&recording_filename=&recording_id=&user_custom_one=&user_custom_two=&user_custom_three=&user_custom_four=&user_custom_five=&camp_custom_one=&camp_custom_two=&camp_custom_three=&camp_custom_four=&camp_custom_five=&did_id=&did_extension=&did_pattern=&did_description=&ig_custom_one=&ig_custom_two=&ig_custom_three=&ig_custom_four=&ig_custom_five=&closecallid=&xfercallid=&chat_group_id=&agent_log_id=7361505&call_id=V2051511150018674112&user_group=OpenersCO&web_vars=&preset_number_a=9995554443&preset_number_b=&preset_number_c=&preset_number_d=&preset_number_e=&preset_dtmf_a=&preset_dtmf_b=",
+      "depth": 1,
+      "inputs": [
+        {
+          "tag": "DIV",
+          "id": "oam-debug-indicator",
+          "name": "",
+          "class": "",
+          "value": "\ud83d\udd0c OAM: UNKNOWN | \ud83d\udce1 connected",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "UNKNOWN",
+          "parent": "oam-debug-indicator"
+        }
+      ],
+      "frames": []
+    },
+    {
+      "url": "https://alwaysbeclosing.ai/agc/agc_agent_manager_chat_interface.php?user=2143&pass=opentransfer247",
+      "depth": 1,
+      "inputs": [
+        {
+          "tag": "DIV",
+          "id": "oam-debug-indicator",
+          "name": "",
+          "class": "",
+          "value": "\ud83d\udd0c OAM: UNKNOWN | \ud83d\udce1 connected",
+          "parent": ""
+        },
+        {
+          "tag": "B",
+          "id": "",
+          "name": "",
+          "class": "",
+          "value": "UNKNOWN",
+          "parent": "oam-debug-indicator"
+        }
+      ],
+      "frames": []
+    }
+  ]
 }
